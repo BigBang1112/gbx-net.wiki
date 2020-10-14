@@ -4,9 +4,9 @@ GBX.NET is an open-source project made by the community for the community to mak
 
 However, the amount of stuff to discover and document is enormous and very difficult for just a single person. That's why I am asking you for help contributing. How you can contribute?
 
-- Discover nodes and chunks
-- Verify nodes and chunks
-- Document nodes and chunks
+- [Discover nodes and chunks](How to discover nodes and chunks)
+- [Verify nodes and chunks](How to verify nodes and chunks)
+- [Document nodes and chunks](How to document nodes and chunks)
 
 Thank you for your interest.
 
