@@ -4,7 +4,9 @@ There are a lot of chunks, and an enormous amount of them are just known to the 
 
 Documentation of each individual node is available next to the actual C# classes representing the nodes. If the class file is called `CGameCtnChallenge.cs`, in-depth documentation of this node is available in the file `CGameCtnChallenge.md` in the same folder.
 
-## [EASY NAVIGATION](https://github.com/BigBang1112/gbx-net/tree/master/GBX.NET/Engines/README)
+Location of each class follows this format: `[GBX.NET/Engines](https://github.com/BigBang1112/gbx-net/tree/master/GBX.NET/Engines)/[ENGINE]/[NODE].cs`
+
+## [TRY EASY NAVIGATION](https://github.com/BigBang1112/gbx-net/tree/master/GBX.NET/Engines/README)
 
 ## Feel free to contribute
 
