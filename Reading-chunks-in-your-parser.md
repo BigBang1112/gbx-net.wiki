@@ -6,7 +6,7 @@ Documentation of each individual node is available next to the actual C# classes
 
 Location of each class follows this format: `GBX.NET/Engines/[ENGINE]/[NODE].cs`
 
-## [TRY EASY NAVIGATION](https://github.com/BigBang1112/gbx-net/tree/master/GBX.NET/Engines/README)
+## [TRY AN EASY NAVIGATION](https://github.com/BigBang1112/gbx-net/tree/master/GBX.NET/Engines/README)
 
 ## Feel free to contribute
 
