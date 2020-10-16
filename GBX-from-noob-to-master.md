@@ -1,1 +1,1 @@
-# GBX from noob to master
+# Basics of basics
