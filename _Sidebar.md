@@ -1,4 +1,4 @@
-![GBX.NET](https://github.com/BigBang1112/gbx-net/raw/master/logo.png)
+![GBX.NET](https://github.com/BigBang1112/gbx-net/raw/master/logo_outline.png)
 - #### [Home](Home)
 ***
 - #### [Extracting ghosts from replays](Extracting-ghosts-from-replays)
