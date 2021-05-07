@@ -1,1 +1,1 @@
-![GBX.NET](https://github.com/BigBang1112/gbx-net/blob/master/logo.png)
+![GBX.NET](https://github.com/BigBang1112/gbx-net/blob/master/logo_outline.png)
