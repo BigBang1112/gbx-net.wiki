@@ -2,7 +2,7 @@
 - **[Home](Home)**
 - **Essentials** *(soon)*
 
-Practical
+### Practical
 
 - Beginner
   - **Extracting basic map data** *(soon)*
@@ -19,20 +19,20 @@ Practical
   - **Advanced map modification** *(soon)*
   - **Creating a MediaTracker clip from scratch** *(soon)*
 
-Theoretical
+### Theoretical
 
 - **Chunks in depth - why certain properties lag?** *(soon)*
 - **High-performance parsing** *(later)*
 - **Purpose of Async methods** *(soon)*
 - **Compatibility, class ID remapping** *(soon)*
 
-Internal
+### Internal
 
 - **Class structure** *(soon)*
 - **Class verification** *(soon)*
 - **Class documentation** *(soon)*
 
-External
+### External
 
 - **Gbx from noob to master**
 - **[Reading chunks in your parser](Reading-chunks-in-your-parser)**
