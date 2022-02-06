@@ -1,15 +1,38 @@
 ![GBX.NET](https://github.com/BigBang1112/gbx-net/raw/master/logo_shadow.png)
-- #### [Home](Home)
-***
-- #### [Extracting ghosts from replays](Extracting-ghosts-from-replays)
-- #### [Extracting input data from ghosts](Extracting-input-data-from-ghosts)
-- #### [Extracting samples from ghosts](Extracting-samples-from-ghosts)
-- #### [Coding a MediaTracker clip from scratch](Coding-a-mediatracker-clip-from-scratch)
-- #### [Embedding custom items to a map](Embedding-custom-items-to-a-map)
-***
-- #### [How to discover nodes and chunks](How-to-discover-nodes-and-chunks)
-- #### [How to verify nodes and chunks](How-to-verify-nodes-and-chunks)
-- #### [How to document nodes and chunks](How-to-document-nodes-and-chunks)
-***
-- #### [GBX from noob to master](GBX-from-noob-to-master)
-- #### [Reading chunks in your parser](Reading-chunks-in-your-parser)
+- **[Home](Home)**
+- **Essentials** *(soon)*
+
+Practical
+
+- Beginner
+  - **Extracting basic map data** *(soon)*
+  - **Extracting ghosts from replays** *(soon)*
+  - **Extracting input data from ghosts** *(soon)*
+  - **Extracting checkpoints from ghosts** *(soon)*
+  - **Builders - create new nodes extremely easily** *(soon)*
+- Intermediate
+  - **Basic map modification** *(soon)*
+  - **Embedding custom items to a map** *(soon)*
+  - **Extracting samples from ghosts** *(later)*
+  - **Fast header reading and writing** *(later)*
+- Advanced
+  - **Advanced map modification** *(soon)*
+  - **Creating a MediaTracker clip from scratch** *(soon)*
+
+Theoretical
+
+- **Chunks in depth - why certain properties lag?** *(soon)*
+- **High-performance parsing** *(later)*
+- **Purpose of Async methods** *(soon)*
+- **Compatibility, class ID remapping** *(soon)*
+
+Internal
+
+- **Class structure** *(soon)*
+- **Class verification** *(soon)*
+- **Class documentation** *(soon)*
+
+External
+
+- **Gbx from noob to master**
+- **[Reading chunks in your parser](Reading-chunks-in-your-parser)**
