@@ -1,3 +1,5 @@
+## Navigation and documentation is currently outdated and a new, more automated solution is being worked on.
+
 There are a lot of chunks, and an enormous amount of them are just known to the Nadeo company. However, the most useful ones are already discovered.
 
 Documentation of each individual node is available next to the actual C# classes representing the nodes. If the class file is called `CGameCtnChallenge.cs`, in-depth documentation of this node is available in the file `CGameCtnChallenge.md` in the same folder.
