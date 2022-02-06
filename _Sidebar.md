@@ -18,6 +18,7 @@
 - Advanced
   - **Advanced map modification** *(soon)*
   - **Creating a MediaTracker clip from scratch** *(soon)*
+  - **Lightmap modification** *(later)*
 
 ### Theoretical
 
