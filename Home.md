@@ -6,6 +6,6 @@ However, the amount of stuff to discover and document is enormous and very diffi
 
 - *New documentation coming soon*
 
-Before you start going through practical tutorials, I really recommend you checking the [Essentials](Essentials) page that covers the Readme information in depth.
+Before you start going through practical tutorials, I highly recommend you checking the [Essentials](Essentials) page that covers the Readme information in depth.
 
 Thank you for your interest. If you don't like this parser or you're just interested, I've prepared [documentation to get you started with parsing Gbx](GBX-from-noob-to-master). To see how you can read all of the already known chunks, there's also a dedicated page [here](Reading-chunks-in-your-parser).
