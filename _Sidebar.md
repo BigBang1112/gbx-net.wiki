@@ -22,6 +22,7 @@
 
 ### Theoretical
 
+- **All about `ITime`** *(soon)*
 - **Chunks in depth - why certain properties lag?** *(soon)*
 - **High-performance parsing** *(later)*
 - **Purpose of Async methods** *(soon)*
