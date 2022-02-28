@@ -161,3 +161,7 @@ Compressed Gbx files require to include the GBX.NET.LZO library (or any similar 
 On specific platforms like Blazor WebAssembly though, the dependency system works differently and (currently) GBX.NET struggles to automatically detect the LZO library.
 
 In these cases (if just following the `MissingLzoException` message didn't solve the problem), add this line above the first attempt of parsing the Gbx. It should be called just once.
+
+```cs
+GBX.NET.Lzo.SetLzo(typeof(GBX.NET.LZO.MiniLZO));
+```
