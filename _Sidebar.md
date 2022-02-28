@@ -22,7 +22,7 @@
 
 ### Theoretical
 
-- **All about `ITime`** *(soon)*
+- **`TimeInt32` and `TimeSingle`** *(soon)*
 - **Chunks in depth - why certain properties lag?** *(soon)*
 - **High-performance parsing** *(later)*
 - **Purpose of Async methods** *(soon)*
