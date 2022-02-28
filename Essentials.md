@@ -150,7 +150,7 @@ Engine objects (nodes) are serialized back into Gbx by using **data chunks**.
 
 Each node should include at least 1 chunk in its `Chunks` property, to be written properly. If a chunk is not included, the node loses information contained in that chunk - default values are going to be used.
 
-**Chunks have a backwards compatibility feature.** That means the old games can recognize older chunks but not newer - so if you want to guarantee the highest acccesiblity of the Gbx file, choose the lowest chunks possible that serializes the information you need (but not too low as very very old chunks - like 15+ years super obsolete information - get discarded over time).
+**Chunks have a backwards compatibility feature.** That means the newer Trackmania games can recognize older chunks, but older Trackmania games cannot recognize newer chunks - so if you want to guarantee the highest acccesiblity of the Gbx file, choose the lowest chunks possible that serializes the information you need (but not too low as very very old chunks - like 15+ years super obsolete information - get discarded over time).
 
 > You don't have to deal with the chunk choice if you use node builders from the `GBX.NET.Builders` namespace (the `.Create()` static method on certain nodes). It is the recommended approach, but of course if that node builder is available.
 
