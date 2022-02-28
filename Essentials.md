@@ -34,7 +34,7 @@ Type is determined from the class ID, then instantiated using reflection.
 
 ```cs
 // Returns GameBox - possible to cast or pattern match with generic GameBox<T>
-GameBox gbx = GameBox.Parse("RandomMap.Map.Gbx");
+using GameBox gbx = GameBox.Parse("RandomMap.Map.Gbx");
 
 Node node = gbx.Node; // Not specified at compile time, but should store object of type CGameCtnChallenge
 
@@ -69,7 +69,7 @@ string name = gbx switch
 
 ```cs
 // Returns Node - possible to cast or pattern match with GBX.NET.Engines types
-Node node = GameBox.ParseNode("RandomMap.Map.Gbx");
+using Node node = GameBox.ParseNode("RandomMap.Map.Gbx");
 
 if (node is CGameCtnReplayRecord replay)
 {
@@ -105,11 +105,11 @@ Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T 
 If the type determined from the Parse method doesn't equal `typeof(T)`, `InvalidCastException` is thrown.
 
 ```cs
-GameBox<CGameCtnChallenge> gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
+using GameBox<CGameCtnChallenge> gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 ```cs
-CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
+using CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 In practice, implicit parse is more flexible to use in production, while explicit parse is better suitable for testing.
@@ -121,7 +121,7 @@ In practice, implicit parse is more flexible to use in production, while explici
 `Save()` method on the `GameBox`/`Node` object is the method behind writing Gbx files.
 
 ```cs
-var gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
+using var gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
 
 // Do some stuff...
 
@@ -129,7 +129,7 @@ gbx.Save("ModifiedMap.Map.Gbx");
 ```
 
 ```cs
-var node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
+using var node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 
 // Do some stuff...
 
