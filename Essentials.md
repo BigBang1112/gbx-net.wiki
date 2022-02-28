@@ -114,7 +114,7 @@ CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx
 
 In practice, implicit parse is more flexible to use in production, while explicit parse is better suitable for testing.
 
-> There's no real performance save using the explicit parse from the implicit parse.
+> There's no real performance benefit using the explicit parse from the implicit parse.
 
 # Basics about saving / writing
 
@@ -153,8 +153,6 @@ Each node should include at least 1 chunk in its `Chunks` property, to be writte
 **Chunks have a backwards compatibility feature.** That means the old games can recognize older chunks but not newer - so if you want to guarantee the highest acccesiblity of the Gbx file, choose the lowest chunks possible that serializes the information you need (but not too low as very very old chunks - like 15+ years super obsolete information - get discarded over time).
 
 > You don't have to deal with the chunk choice if you use node builders from the `GBX.NET.Builders` namespace (the `.Create()` static method on certain nodes). It is the recommended approach, but of course if that node builder is available.
-
-More details soon...
 
 # Troubleshooting of GBX.NET.LZO detection issues
 
