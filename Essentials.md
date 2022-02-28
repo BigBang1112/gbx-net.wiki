@@ -105,13 +105,11 @@ Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T 
 If the type determined from the Parse method doesn't equal `typeof(T)`, `InvalidCastException` is thrown.
 
 ```cs
-// Returns GameBox<CGameCtnChallenge>
-var gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
+GameBox<CGameCtnChallenge> gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 ```cs
-// Returns CGameCtnChallenge
-var node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
+CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 In practice, implicit parse is more flexible to use in production, while explicit parse is better suitable for testing.
