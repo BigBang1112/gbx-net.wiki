@@ -114,7 +114,7 @@ CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx
 
 In practice, implicit parse is more flexible to use in production, while explicit parse is better suitable for testing.
 
-> There's no real performance benefit using the explicit parse from the implicit parse.
+> There's no real performance benefit by using the explicit parse from the implicit parse.
 
 # Basics about saving / writing
 
@@ -136,7 +136,7 @@ var node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 node.Save("ModifiedMap.Map.Gbx");
 ```
 
-> Both file names and streams are supported by the `Parse...` methods.
+> Both file names and streams are supported by the `Save...` methods.
 
 You can in-fact save **any supported** `Node` object to a Gbx file! Supported means that it has all `ReadWrite`/`Write` methods fully coded. Some nodes can be explicitly **not supported** with the `WritingNotSupportedAttribute`, like the `CGameCtnReplayRecord`.
 
