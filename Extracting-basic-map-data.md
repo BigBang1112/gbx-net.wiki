@@ -179,7 +179,7 @@ Console.WriteLine(mod.LocatorUrl);
 
 It stores the file path, checksum and the locator url to use for downloading the content or using the offline content from drive. This idea applies to sign skins or MediaTracker images too for example, and you can change these for displaying custom online content.
 
-> Checksum only seems to save some performance or network traffic, you don't have to generally care about it as thing will work without touching the `Checksum` property.
+> Checksum only seems to save some performance or network traffic, you don't have to generally care about it as things will work without touching the `Checksum` property.
 
 # Final code
 
