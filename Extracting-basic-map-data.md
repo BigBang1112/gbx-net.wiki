@@ -31,7 +31,7 @@ using var map = GameBox.ParseNodeHeader<CGameCtnChallenge>("Path/To/My/Track.Map
 If the node has a good Gbx header reading support can be determined if the node inherits the `INodeHeader` interface. It's not an interface you can see directly, however, you can identify it easily in two ways:
 
 - `map` object has a method called `GetHeaderMembers()`
-- `map` object has a property called `HeaderChunks` **(available in 0.16.0+)**
+- `map` object has a property called `HeaderChunks` **(in 0.16.0+)**
 
 > If none of these are present, you will receive **no information about the node** with the `GameBox.Parse...Header()` methods, only about the Gbx serialization.
 
