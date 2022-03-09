@@ -112,7 +112,7 @@ byte[]? thumbnail = map.Thumbnail;
 
 if (thumbnail == null)
 {
-	Console.WriteLine("Map has no thumbnail.");
+    Console.WriteLine("Map has no thumbnail.");
 }
 ```
 
@@ -208,7 +208,7 @@ byte[]? thumbnail = map.Thumbnail;
 
 if (thumbnail == null)
 {
-	Console.WriteLine("Map has no thumbnail.");
+    Console.WriteLine("Map has no thumbnail.");
 }
 
 string environment = map.Collection;
