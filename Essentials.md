@@ -154,6 +154,8 @@ Each node should include at least 1 chunk in its `Chunks` property, to be writte
 
 > You don't have to deal with the chunk choice if you use node builders from the `GBX.NET.Builders` namespace (the `.Create()` static method on certain nodes). It is the recommended approach, but of course if that node builder is available.
 
+For more information related to chunks, see *Chunks in depth - why certain properties lag?*.
+
 # Troubleshooting of GBX.NET.LZO detection issues
 
 Compressed Gbx files require to include the GBX.NET.LZO library (or any similar implementation, but there are no other compatible at the moment). In most of the cases, the LZO compression is automatically detected after just referencing the library in the project. You don't require to have a `using GBX.NET.LZO;` anywhere.
