@@ -1,4 +1,4 @@
-# Welcome to the GBX.NET wiki!
+## Welcome to the GBX.NET wiki!
 
 GBX.NET is an open-source project made by the community for the community to make offline magic with Nadeo games. The project started on June 22, 2020, locally on BigBang1112's computer, as a hobbyist discovery that developed into one of the best Gbx file parsers in the open-source community in a matter of few months.
 
