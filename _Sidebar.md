@@ -5,7 +5,7 @@
 ### Practical
 
 - Beginner
-  - **Extracting basic map data** *(soon)*
+  - **[Extracting basic map data](Extracting-basic-map-data)**
   - **Extracting ghosts from replays** *(soon)*
   - **Extracting input data from ghosts** *(soon)*
   - **Extracting checkpoints from ghosts** *(soon)*
