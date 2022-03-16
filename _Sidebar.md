@@ -6,7 +6,7 @@
 
 - Beginner
   - **[Extracting basic map data](Extracting-basic-map-data)**
-  - **Extracting ghosts from replays** *(soon)*
+  - **[Extracting ghosts from replays](Extracting-ghosts-from-replays)**
   - **Extracting input data from ghosts** *(soon)*
   - **Extracting checkpoints from ghosts** *(soon)*
   - **Builders - create new nodes extremely easily** *(soon)*
