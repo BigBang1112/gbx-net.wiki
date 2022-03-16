@@ -1,8 +1,8 @@
-Gbx is a serialized object in the GameBox engine. This object can be either shared around, or is loaded from internal game files and used by the game. The library tries to follow the object orientation like in the actual engine.
+Gbx is a serialized object in the GameBox engine. This object can be either shared around or is loaded from internal game files and used by the game. The library tries to follow the object orientation like in the actual engine.
 
 > User-generated Gbx files are always compressed, while internal Gbx files are uncompressed. All compression-related job is handled by the library (after you reference `GBX.NET.LZO` in the project).
 
-# Basics about parsing / reading
+# Basics about parsing/reading
 
 Gbx is effectively deserialized from a data stream to an object when calling the `GameBox.Parse...()` methods. This type of object is called node (internally in the game engine) and always inherits `CMwNod`. With the `GameBox.ParseNode()` method, you get the node directly returned, while `GameBox.Parse` wraps the node into `GameBox<T> where T : Node` object that contains technical Gbx file parameters regarding its serialization.
 
@@ -116,7 +116,7 @@ In practice, implicit parse is more flexible to use in production, while explici
 
 > There's no real performance benefit by using the explicit parse from the implicit parse.
 
-# Basics about saving / writing
+# Basics about saving/writing
 
 `Save()` method on the `GameBox`/`Node` object is the method behind writing Gbx files.
 
@@ -138,7 +138,7 @@ node.Save("ModifiedMap.Map.Gbx");
 
 > Both file names and streams are supported by the `Save...` methods.
 
-You can in-fact save **any supported** `Node` object to a Gbx file! Supported means that it has all `ReadWrite`/`Write` methods fully coded. Some nodes can be explicitly **not supported** with the `WritingNotSupportedAttribute`, like the `CGameCtnReplayRecord`.
+You can in fact save **any supported** `Node` object to a Gbx file! Supported means that it has all `ReadWrite`/`Write` methods fully coded. Some nodes can be explicitly **not supported** with the `WritingNotSupportedAttribute`, like the `CGameCtnReplayRecord`.
 
 > If `Node.Save()` variant is used, the `Node` is wrapped to a new `GameBox<T>` object, unless its private `gbx` field is already set from before.
 
@@ -150,17 +150,17 @@ Engine objects (nodes) are serialized back into Gbx by using **data chunks**.
 
 Each node should include at least 1 chunk in its `Chunks` property, to be written properly. If a chunk is not included, the node loses information contained in that chunk - default values are going to be used on the node.
 
-**Chunks have a backwards compatibility feature.** That means the newer Trackmania games can recognize older chunks, but older Trackmania games cannot recognize newer chunks - so if you want to guarantee the highest acccesiblity of the Gbx file, choose the oldest chunks possible that serializes the information you need (but not too old as very very old chunks - like 15+ years super obsolete information - get discarded over time). The older the chunk is, the lower the chunk part of the ID is (last 3 digits of the ID).
+**Chunks have a backwards compatibility feature.** That means the newer Trackmania games can recognize older chunks, but older Trackmania games cannot recognize newer chunks - so if you want to guarantee the highest accessibility of the Gbx file, choose the oldest chunks possible that serializes the information you need (but not too old as very very old chunks - like 15+ years super obsolete information - get discarded over time). The older the chunk is, the lower the chunk part of the ID is (last 3 digits of the ID).
 
 > You don't have to deal with the chunk choice if you use node builders from the `GBX.NET.Builders` namespace (the `.Create()` static method on certain nodes). It is the recommended approach, but of course if that node builder is available.
 
-For more information related to chunks, see *Chunks in depth - why certain properties lag?*.
+For more information related to chunks, see *Chunks in-depth - why certain properties lag?*.
 
 # Troubleshooting of GBX.NET.LZO detection issues
 
-Compressed Gbx files require to include the GBX.NET.LZO library (or any similar implementation, but there are no other compatible at the moment). In most of the cases, the LZO compression is automatically detected after just referencing the library in the project. You don't require to have a `using GBX.NET.LZO;` anywhere.
+Compressed Gbx files require to include the GBX.NET.LZO library (or any similar implementation, but there are no other compatible at the moment). In most cases, the LZO compression is automatically detected after just referencing the library in the project. You don't require to have a `using GBX.NET.LZO;` anywhere.
 
-On specific platforms like Blazor WebAssembly though, the dependency system works differently and (currently) GBX.NET struggles to automatically detect the LZO library.
+On specific platforms like Blazor WebAssembly though, the dependency system works differently, and (currently) GBX.NET struggles to automatically detect the LZO library.
 
 In these cases (if just following the `MissingLzoException` message didn't solve the problem), add this line above the first attempt of parsing the Gbx. It should be called just once.
 
