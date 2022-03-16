@@ -1,6 +1,6 @@
-Replay (internally called `CGameCtnReplayRecord`) is container of map + ghosts **or** MediaTracker clip, with additional parameters. Ghost (internally called `CGameCtnGhost`) or clip (internally called `CGameCtnMediaClip`) alone doesn't know where to render itself, so replay object packs the map object with it to use for displaying and rendering.
+Replay (internally called `CGameCtnReplayRecord`) is container of map + ghosts **or** MediaTracker clip, with additional parameters. Ghost (internally called `CGameCtnGhost`) or clip (internally called `CGameCtnMediaClip`) alone doesn't know where to render itself, so the replay object packs the map object with it to use for displaying and rendering.
 
-Goal is to extract all ghosts to a set of `.Ghost.Gbx` files, which means to `Save()` all of the ghost objects.
+The goal is to extract all ghosts to a set of `.Ghost.Gbx` files, which means to `Save()` all of the ghost objects.
 
 To parse a replay, it's as simple as this:
 
@@ -8,18 +8,18 @@ To parse a replay, it's as simple as this:
 using var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 ```
 
-Ghosts can appear stictly part of the replay (in the `replay.Ghosts` member) or part of the MediaTracker clip (in the `replay.Clip` member). For maximum flexibility, you should always check both places.
+Ghosts can appear strictly part of the replay (in the `replay.Ghosts` member) or part of the MediaTracker clip (in the `replay.Clip` member). For maximum flexibility, you should always check both places.
 
-- `Ghosts` shoudln't be ever `null`, no need for `null` checks.
+- `Ghosts` shouldn't be ever `null`, no need for `null` checks.
 - `Clip` can be `null` if there's no custom MediaTracker work done to the replay. Always check for null first.
 
-> I recommend to use the `<Nullable>enable</Nullable>` csproj attribute, as it makes things many times easier with null checking. GBX.NET fully supports the nullable reference type idea.
+> I recommend using the `<Nullable>enable</Nullable>` csproj attribute, as it makes things many times easier with null checking. GBX.NET fully supports the nullable reference type idea.
 
 > There **shouldn't** be a case where there is something in both `Ghosts` and `Clip`. If `Ghosts` has ghost objects inside, MediaTracker would use the typical timeline plus game camera (`CGameCtnMediaBlockTime` + `CGameCtnMediaBlockCameraGame`) across the ghost length. And yes, it also adds the annoying "End game" sequence with it that you love and hate. If `Clip` is used instead, MediaTracker will not add anything additional.
 
 ## Extraction method for each ghost found
 
-To play an engineer moment first, it's good to make the code lead towards a single `CGameCtnGhost` object, and use that as a parameter to a method that will do the same thing for both `Ghosts` and `Clip` cases (even when it's a method that executes a single line of code). The thing we are talking about is extracting ghost object to a file. So let's do a method for it:
+To play an engineer moment first, it's good to make the code lead towards a single `CGameCtnGhost` object, and use that as a parameter to a method that will do the same thing for both `Ghosts` and `Clip` cases (even when it's a method that executes a single line of code). The thing we are talking about is extracting ghost objects to a file. So let's do a method for it:
 
 ```cs
 void ExtractGhost(CGameCtnGhost ghost)
@@ -28,13 +28,13 @@ void ExtractGhost(CGameCtnGhost ghost)
 }
 ```
 
-> `GhostUid` member is the easiest way to get an unique identifier. However, the format of this value varies throughout different Trackmania versions. It's still an unsure parameter, like many others over the entire library.
+> `GhostUid` member is the easiest way to get a unique identifier. However, the format of this value varies throughout different Trackmania versions. It's still an unsure parameter, like many others over the entire library.
 
 > For inspiration, format of the file name that is used in World Record Report project is `[MapUid]_[RaceTime]_[GhostLogin].Ghost.Gbx`. Be aware that this format is not ideal if want to get the map UID from the file name itself - underscore isn't a great splitter.
 
 ## Finding all of the `CGameCtnGhost` inside the replay
 
-Good pattern to get all of the available ghosts is to first check for the `Ghosts` member and then for the `Clip` member.
+A good pattern to get all of the available ghosts is to first check for the `Ghosts` member and then for the `Clip` member.
 
 ```cs
 foreach (CGameCtnGhost ghost in replay.Ghosts)
