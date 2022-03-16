@@ -35,7 +35,7 @@ If the node has a good Gbx header reading support can be determined if the node 
 
 > If none of these are present, you will receive **no information about the node** with the `GameBox.Parse...Header()` methods, only about the Gbx serialization.
 
-With `GetHeaderMembers()`, thanks to the intellisense, you can see what members can be available in the header. Some of the things we want to read from the map are not available in the header, so we will deal with this later.
+With `GetHeaderMembers()`, thanks to the IntelliSense, you can see what members can be available in the header. Some of the things we want to read from the map are not available in the header, so we will deal with this later.
 
 > `GetHeaderMembers()` just returns `this`, and **is not available in Release configuration**. It should be only used to review what can or cannot be changed using the header.
 
@@ -94,7 +94,7 @@ Race times, or anything with a decimal millisecond precision, will return either
 
 `TimeInt32` is a struct and it represents a similar type to `TimeSpan`, except that it uses 4 bytes to store instead of 8 bytes that `TimeSpan` uses. `TimeInt32?` is just a nullable variant, therefore it can store null. `TimeInt32` also provides functionality that suits the Trackmania situation better, especially with string formatting. `ToString()` is overriden to use the formatting style from the `TmEssentials` dependency, but **for `TimeInt32?` this doesn't apply, due to wrap into `Nullable<TimeInt32>` class, and you have to call `ToTmString()` there instead to apply the idea of *no time*.** No time is meant to be something like `-:--.---` when the time is not present (in Trackmania, it's presented as -1 or `0xFFFFFFFF`).
 
-- If you see `TimeInt32` type, it means that its usually a race time or any other time that has decimal representation.
+- If you see `TimeInt32` type, it means that it's usually a race time or any other time that has decimal representation.
 - If you see `TimeInt32?` type, it means that the time can also not be available.
 
 For more details, see *`TimeInt32` and `TimeSingle`*.
@@ -105,7 +105,7 @@ Thumbnail is in the header and is simply a JPEG piece of data. Inside the object
 
 If the map has no thumbnail (ESWC and below), this property is `null`.
 
-> TMS has a different system of thumbnails that don't have them embedded inside the node object. Instead they are present as BIK/WEBM files named like the `Map.Gbx` file. Fun fact: Thanks to the reuse of the code, you can use this feature in every single Trackmania version since TMU.
+> TMS has a different system of thumbnails that don't have them embedded inside the node object. Instead, they are present as BIK/WEBM files named like the `Map.Gbx` file. Fun fact: Thanks to the reuse of the code, you can use this feature in every single Trackmania version since TMU.
 
 ```cs
 byte[]? thumbnail = map.Thumbnail;
@@ -153,7 +153,7 @@ using var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx")
 
 This property is specifically stored in `ChallengeParameters`.
 
-> GBX.NET is a lot about looking around the intellisense and the API, seeing what's possible or not. The idea will always start from the `Parse...()` method.
+> GBX.NET is a lot about looking around the IntelliSense and the API, seeing what's possible or not. The idea will always start from the `Parse...()` method.
 
 ```cs
 TimeInt32 timeLimit = map.ChallengeParameters.TimeLimit;
@@ -165,7 +165,7 @@ Console.WriteLine(timeLimit);
 
 ### Mod (texture pack) download URL
 
-This is another case which you would expect to be in the header, but actually really isn't.
+This is another case that you would expect to be in the header, but actually really isn't.
 
 You can technically maybe use the `map.XML` contents to see it, but if you would want to change it later, then you will come into issues, as the mod definition in the body is the prefered way for the game.
 
@@ -177,7 +177,7 @@ FileRef mod = map.ModPackDesc;
 Console.WriteLine(mod.LocatorUrl);
 ```
 
-It stores the file path, checksum and the locator url to use for downloading the content or using the offline content from drive. This idea applies to sign skins or MediaTracker images too for example, and you can change these for displaying custom online content.
+It stores the file path, checksum, and the locator URL to use for downloading the content or using the offline content from the drive. This idea applies to sign skins or MediaTracker images too for example, and you can change these for displaying custom online content.
 
 > Checksum only seems to save some performance or network traffic, you don't have to generally care about it as things will work without touching the `Checksum` property.
 
