@@ -8,7 +8,7 @@ Gbx is effectively deserialized from a data stream to an object when calling the
 
 > Both file names and streams are supported by the `Parse...` methods.
 
-**It is important to dispose the GameBox object or the main node as of 0.15.0, but this will likely change in the future.**
+**It is important to dispose the GameBox object or the main node as of 0.15.0, but this is going to be changes in 0.16.0! Be aware of the version you're using!**
 
 > `CMwNod` inherits the `Node` class, where the `Node` class is more used across the GBX.NET API.
 
