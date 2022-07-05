@@ -32,7 +32,7 @@
 
 - **Class structure** *(soon)*
 - **Class verification** *(soon)*
-- **Class documentation** *(soon)*
+- **[Class documentation](#class-documentation)**
 
 ### External
 
