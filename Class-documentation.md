@@ -61,6 +61,14 @@ Because auto-properties cannot be used due to the `ref` keyword, and because som
 Inside the class, the region pattern is applied like this:
 
 ```cs
+#region Enums
+
+#endregion
+
+#region Constants
+
+#endregion
+
 #region Fields
 
 #endregion
