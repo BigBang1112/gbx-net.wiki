@@ -22,32 +22,9 @@ This chapter describes the documentation rules to follow in the `GBX.NET.Engines
 
 Classes of the `GBX.NET.Engines` namespace that are **not nested** in other classes.
 
-### Summary
-
-```cs
-/// <summary>
-/// [class name] ([class ID in hex on 8 digits])
-/// </summary>
-```
-
-#### Example
-
-- `[class name]` = `CGameCtnChallenge`
-- `[class ID in hex]` = `0x03043000`
-
-```cs
-/// <summary>
-/// CGameCtnChallenge (0x03043000)
-/// </summary>
-```
-
-### Remarks (optional)
+### Summary (optional)
 
 An explanation of the class (its purpose, etc.), preferably meaningful.
-
-```cs
-/// <remarks>[explanation]</remarks>
-```
 
 #### Example
 
@@ -55,7 +32,24 @@ An explanation of the class (its purpose, etc.), preferably meaningful.
 - `[explanation]` = `MediaTracker block - Depth of field`
 
 ```cs
-/// <remarks>MediaTracker block - Depth of field</remarks>
+/// <summary>
+/// MediaTracker block - Depth of field
+/// </summary>
+```
+
+### Remarks
+
+```cs
+/// <remarks>ID: [class ID in hex on 8 digits]</remarks>
+```
+
+#### Example
+
+- Context: `CGameCtnChallenge`
+- `[class ID in hex]` = `0x03043000`
+
+```cs
+/// <remarks>ID: 0x03043000</remarks>
 ```
 
 ### Regions
