@@ -11,7 +11,7 @@ Documentation has become a crucial topic of GBX.NET due to its increasing codeba
 # General information
 
 - Ideally, every public class, method, and property should be documented with the XML comments. Because GBX.NET is a large project, this may take some time.
-- The `<exception>` XML tag should be used to document exceptions that are thrown by the method. The methods calling those method **should follow on** with the `<exception>` tag chain (including its content message), so that it's clear all these exception can throw. Using a good .NET IDE should make this easier. If the method is protecting the exception that can throw, that exception should not be included in the XML tags, obviously.
+- The `<exception>` XML tag should be used to document exceptions that are thrown by the method. The methods calling that method **should follow on** with the `<exception>` tag chain (including its content message), so that it's clear all these exceptions can throw. Using a good .NET IDE should make this easier. If the method is protecting the exception that can throw, that exception should not be included in the XML tags, obviously.
 - If you're referencing a class or a property, use the `<see>` tag.
 
 # GBX.NET.Engines namespace documentation
@@ -60,9 +60,9 @@ An explanation of the class (its purpose, etc.), preferably meaningful.
 
 ### Regions
 
-Regions are controversial, but they have been utilized in this project to keep the folders clean from chunk classes. The idea of a chunk being a nested classes of the main class appeared to be the cleanest solution that is also the closeset to how the engine works. The folders would have hundreds (maybe thousands) of files if all of the nested chunk classes were disjoined into their own files.
+Regions are controversial, but they have been utilized in this project to keep the folders clean from chunk classes. The idea of a chunk being a nested class of the main class appeared to be the cleanest solution that is also the closest to how the engine works. The folders would have hundreds (maybe thousands) of files if all of the nested chunk classes were disjoined into their own files.
 
-Because auto-properties cannot be used due to the usage of `ref` keyword, and because some properties require to discover the associated chunks first, the region pattern was applied fully, **but only in the engine classes**.
+Because auto-properties cannot be used due to the `ref` keyword, and because some properties require to discover the associated chunks first, the region pattern was applied fully, **but only in the engine classes**.
 
 Inside the class, the region pattern is applied like this:
 
@@ -114,7 +114,7 @@ Chunk classes that are **nested** inside engine classes.
 
 ### Regions
 
-Regions are, once again, controversial, but they have been utilized to keep the folders clean from chunk classes. To easily see what chunks means what, the following region is wrapped around the chunk class:
+Regions are, once again, controversial, but they have been utilized to keep the folders clean from chunk classes. To easily see what chunks mean what, the following region is wrapped around the chunk class:
 
 ```cs
 #region [last 3 digits of chunk ID in hex] [type of chunk if special] chunk [optional description in brackets]
