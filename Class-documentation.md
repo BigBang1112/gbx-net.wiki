@@ -26,6 +26,12 @@ Classes of the `GBX.NET.Engines` namespace that are **not nested** in other clas
 
 An explanation of the class (its purpose, etc.), preferably meaningful.
 
+```cs
+/// <summary>
+/// [explanation]
+/// </summary>
+```
+
 #### Example
 
 - Context: `CGameCtnMediaBlockDOF`
