@@ -5,7 +5,7 @@ The goal is to extract all ghosts to a set of `.Ghost.Gbx` files, which means to
 To parse a replay, it's as simple as this:
 
 ```cs
-using var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 ```
 
 Ghosts can appear strictly part of the replay (in the `replay.Ghosts` member) or part of the MediaTracker clip (in the `replay.Clip` member). For maximum flexibility, you should always check both places.
@@ -84,7 +84,7 @@ This should do the required job after executing the code. If you get any excepti
 # Final code
 
 ```cs
-using var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 foreach (CGameCtnGhost ghost in replay.Ghosts)
 {
