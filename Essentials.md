@@ -8,7 +8,7 @@ Gbx is effectively deserialized from a data stream to an object when calling the
 
 > Both file names and streams are supported by the `Parse...` methods.
 
-**It is important to dispose the GameBox object or the main node as of 0.15.0, but this is going to be changed in 0.16.0! Be aware of the version you're using!**
+> In versions of 0.15.X, `GameBox` and the main `Node` class were requiring you to use the `using` keyword, **but this change was reverted later in 0.16.0+! Be aware of the version you're using!**
 
 > `CMwNod` inherits the `Node` class, where the `Node` class is more used across the GBX.NET API.
 
@@ -34,7 +34,7 @@ Type is determined from the class ID, then instantiated using reflection.
 
 ```cs
 // Returns GameBox - possible to cast or pattern match with generic GameBox<T>
-using GameBox gbx = GameBox.Parse("RandomMap.Map.Gbx");
+GameBox gbx = GameBox.Parse("RandomMap.Map.Gbx");
 
 Node node = gbx.Node; // Not specified at compile time, but should store object of type CGameCtnChallenge
 
@@ -69,7 +69,7 @@ string name = gbx switch
 
 ```cs
 // Returns Node - possible to cast or pattern match with GBX.NET.Engines types
-using Node node = GameBox.ParseNode("RandomMap.Map.Gbx");
+Node node = GameBox.ParseNode("RandomMap.Map.Gbx");
 
 if (node is CGameCtnReplayRecord replay)
 {
@@ -105,11 +105,11 @@ Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T 
 If the type determined from the Parse method doesn't equal `typeof(T)`, `InvalidCastException` is thrown.
 
 ```cs
-using GameBox<CGameCtnChallenge> gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
+GameBox<CGameCtnChallenge> gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 ```cs
-using CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
+CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 In practice, implicit parse is more flexible to use in production, while explicit parse is better suitable for testing.
@@ -121,7 +121,7 @@ In practice, implicit parse is more flexible to use in production, while explici
 `Save()` method on the `GameBox`/`Node` object is the method behind writing Gbx files.
 
 ```cs
-using var gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
+var gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
 
 // Do some stuff...
 
@@ -129,7 +129,7 @@ gbx.Save("ModifiedMap.Map.Gbx");
 ```
 
 ```cs
-using var node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
+var node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 
 // Do some stuff...
 
