@@ -23,7 +23,7 @@ As it always will, the code starts with the parse of the Gbx map file. It is eas
 Gbx of a map (*.Map.Gbx or *.Challenge.Gbx) is known to have some basic information at the top of the file, so we will try getting the information with `ParseNodeHeader` first:
 
 ```cs
-using var map = GameBox.ParseNodeHeader<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
+var map = GameBox.ParseNodeHeader<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
 ```
 
 ### Does header have what we need?
@@ -148,7 +148,7 @@ Now if you look into `GetHeaderMembers()`, there is nothing that really hints to
 For this, you would need to switch to full parse method:
 
 ```cs
-using var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
+var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
 ```
 
 This property is specifically stored in `ChallengeParameters`.
@@ -184,7 +184,7 @@ It stores the file path, checksum, and the locator URL to use for downloading th
 # Final code
 
 ```cs
-using var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
+var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
 
 string mapName = map.MapName;
 
