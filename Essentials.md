@@ -20,7 +20,7 @@ If a class ID is implemented in this namespace:
 
 If a class ID is **not** implemented in this namespace:
 - `GameBox.Parse()` method returns **a non-generic** `GameBox` object, where `Node` is `null`, and you only get the header and reference table information.
-- `GameBox.ParseNode()` method calls the `GameBox.Parse()` method but **always returns null**, without having access to any Gbx parameters. The `GameBox` object is still created but is going to be garbage collected. Don't use `GameBox.ParseNode()` for analyzing unknown Gbx files.
+- `GameBox.ParseNode()` method calls the `GameBox.Parse()` method but **always returns null**, without having access to any Gbx parameters. The `GameBox` object is still created but is going to be garbage collected. **Don't use `GameBox.ParseNode()` for analyzing unknown Gbx files.**
 
 > The rules above apply to both generic and non-generic overloads of the methods.
 
