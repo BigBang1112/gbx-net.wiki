@@ -1,6 +1,6 @@
 Script metadata is a set of variables that can be used in Trackmania 2, Trackmania 2020, or Shootmania gamemodes and editor plugins. This feature was added in ManiaPlanet and is unavailable in TMUF and older TM games. It makes it possible to read additional info from the map in scripts like this:
 
-```
+```php
 declare metadata Integer TimeLimit for Map;
 TimeLimit = 60000;
 ```
@@ -15,7 +15,7 @@ The older metadata API is not supported, however, the migration process is expla
 
 Script metadata can be applied via the `ScriptMetadata` property on two classes currently:
 
-- `CGameCtnChallenge`- A map
+- `CGameCtnChallenge` - A map
 - `CGameCtnMacroBlockInfo` - A macroblock model
 
 The class is called `CScriptTraitsMetadata`. Inside, it contains a set of named variables, internally called "traits".
