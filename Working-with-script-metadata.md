@@ -30,9 +30,11 @@ The class is called `CScriptTraitsMetadata`. Inside, it contains a set of named 
 - `Vec3`
 - `Int3`
 - `Int2`
-- Array with any of these types above
-- Dictionary (associative array) with any combination of these types above
-- Struct with any members of these types above
+- Array with any of the types above
+- Dictionary (associative array) with any combination of the types above
+- Struct with any members of the types above
+
+These types are strictly defined in [the source-generated code and source-generated method names](Generators/GBX.NET.Generators/Engines/Script/CScriptTraitsMetadataMethodGenerator.cs). No generic handling is exposed by default, so it's not easily possible to create any other trait types than these above.
 
 ## Declaring a trait
 
