@@ -38,7 +38,31 @@ The class is called `CScriptTraitsMetadata`. Inside, it contains a set of named 
 
 ## Declaring a trait
 
-TBA
+You can declare traits by adding new elements to the `Traits` dictionary, but there are `Declare` methods to majorly simplify this:
+
+```cs
+var map = GameBox.ParseNode<CGameCtnChallenge>("MyMap.Map.Gbx");
+var metadata = map.ScriptMetadata;
+
+metadata.Declare("IsValid", true); // bool
+metadata.Declare("TimeLimit", 60000); // int
+metadata.Declare("Percentage", 0.6547f); // float
+metadata.Declare("OriginalLogin", "bigbang1112"); // string
+metadata.Declare("ScreenPos", new Vec2(0.85f, 0.6f)); // Vec2
+metadata.Declare("WorldPos", new Vec2(654.65f, 42.64f, 459.1f)); // Vec3
+metadata.Declare("BlockPos", new Int3(16, 12, 21)); // Int3
+metadata.Declare("MousePos", new Int2(1643, 731)); // Int2
+metadata.Declare("Authors", new List<string> { "BigBang1112", "ThaumicTom", "Arkady" }); // Enumerable (array) with any of the types above
+metadata.Declare("BlocksPlaced", new Dictionary<string, int> // Dictionary (associative array) with any combination of the types above
+{
+    { "BigBang1112", 420 },
+    { "ThaumicTom", 69 },
+    { "Arkady", 42 }
+});
+
+```
+
+For struct creation, see **Defining/Declaring a struct** below.
 
 ## Receiving a trait
 
