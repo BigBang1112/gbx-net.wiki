@@ -44,6 +44,11 @@ TBA
 
 ## Defining/Declaring a struct
 
+There are two approaches to this problem where you may prefer one over another depending on your situation:
+
+- Create a struct with assigned values right away
+- Create a type first and then reuse that type on different struct traits (it's easier to manage multiple struct instances with different values accross, but you still cannot pre-define default values currently)
+
 TBA
 
 ## Migration from old system to 1.1
