@@ -13,7 +13,7 @@
 - Intermediate
   - **Basic map modification** *(soon)*
   - **Embedding custom items to a map** *(soon)*
-  - **Working with map metadata** *(soon)*
+  - **Working with script metadata** *(soon)*
   - **Extracting samples from ghosts** *(later)*
   - **Fast header reading and writing** *(later)*
 - Advanced
