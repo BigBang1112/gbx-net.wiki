@@ -20,6 +20,8 @@ Script metadata can be applied via the `ScriptMetadata` property on two classes 
 
 The class is called `CScriptTraitsMetadata`. Inside, it contains a set of named variables, internally called "traits".
 
+You cannot store `null` into traits.
+
 ## Possible types of traits to use
 
 - `bool` (Boolean)
@@ -49,7 +51,7 @@ metadata.Declare("TimeLimit", 60000); // int
 metadata.Declare("Percentage", 0.6547f); // float
 metadata.Declare("OriginalLogin", "bigbang1112"); // string
 metadata.Declare("ScreenPos", new Vec2(0.85f, 0.6f)); // Vec2
-metadata.Declare("WorldPos", new Vec2(654.65f, 42.64f, 459.1f)); // Vec3
+metadata.Declare("WorldPos", new Vec3(654.65f, 42.64f, 459.1f)); // Vec3
 metadata.Declare("BlockPos", new Int3(16, 12, 21)); // Int3
 metadata.Declare("MousePos", new Int2(1643, 731)); // Int2
 
@@ -66,14 +68,40 @@ metadata.Declare("BlocksPlaced", new Dictionary<string, int> // Dictionary (asso
     { "ThaumicTom", 69 },
     { "Arkady", 42 }
 });
-
 ```
 
 For struct creation, see **Defining/Declaring a struct** below.
 
 ## Receiving a trait
 
-TBA
+A lot of methods to easily read metadata traits are available.
+
+The `GetX(string name)` method returns the value of `name` with type `X`. If it's not available in the trait list, `null` is returned.
+
+```cs
+var isValid = metadata.GetBoolean("IsValid"); // bool
+var timeLimit = metadata.GetInteger("TimeLimit"); // int
+var percentage = metadata.GetReal("Percentage"); // float
+var originalLogin = metadata.GetText("OriginalLogin"); // string
+```
+
+The `TryGetX(string name)` method returns the value of `name` with type `X` through the `out` parameter. If it's available, `true` is returned, otherwise `false`.
+
+```cs
+if (TryGetVec2("ScreenPos", out Vec2 value))
+{
+    Console.WriteLine(value);
+}
+
+if (TryGetVec2("WorldPos", out Vec3value))
+{
+    Console.WriteLine(value);
+}
+```
+
+For lists/arrays, the methods are called `GetXArray(string name)` and `TryGetXArray(string name)` where X is the type of array.
+
+For dictionaries, the methods are called `GetXYAssociativeArray(string name)` and `TryGetXYAssociativeArray(string name)` where X is the key and Y is the value.
 
 ## Defining/Declaring a struct
 
