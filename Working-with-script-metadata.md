@@ -20,7 +20,7 @@ Script metadata can be applied via the `ScriptMetadata` property on two classes 
 
 The class is called `CScriptTraitsMetadata`. Inside, it contains a set of named variables, internally called "traits".
 
-## Possible types of variables to use
+## Possible types of traits to use
 
 - `bool` (Boolean)
 - `int` (Integer)
