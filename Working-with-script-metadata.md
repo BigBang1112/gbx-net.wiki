@@ -31,7 +31,7 @@ The class is called `CScriptTraitsMetadata`. Inside, it contains a set of named 
 - `Int3`
 - `Int2`
 - Array with any of these types above
-- Dictionary (Associative array) with any combination of these types above
+- Dictionary (associative array) with any combination of these types above
 - Struct with any members of these types above
 
 ## Declaring a trait
