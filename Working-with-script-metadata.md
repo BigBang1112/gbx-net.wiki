@@ -133,8 +133,8 @@ var structTrait2 = structTypeBuilder.Set() // Use Set() on type builder to insta
     .Build();
 
 // Declare them
-src.Declare("Complex", structTrait);
-src.Declare("Complex2", structTrait2);
+metadata.Declare("Complex", structTrait);
+metadata.Declare("Complex2", structTrait2);
 ```
 
 It does not give a whole lot of benefits, as you have to set the members by repeating the strings anyway, but if you have a case where you wanna set only a few members of a struct multiple times, this becomes ideal.
@@ -149,7 +149,7 @@ var structTrait = CScriptTraitsMetadata.CreateStruct("SComplexStruct")
     .WithText("OriginalLogin", "bigbang1112")
     .Build();
         
-src.Declare("Complex", structTrait);
+metadata.Declare("Complex", structTrait);
 ```
 
 ### Defining a struct in a struct
@@ -168,13 +168,128 @@ var structTrait = CScriptTraitsMetadata.CreateStruct("SComplexStruct")
     .WithText("OriginalLogin", "bigbang1112")
     .Build();
         
-src.Declare("Complex", structTrait);
+metadata.Declare("Complex", structTrait);
 ```
 
 ## Receiving a struct
+
+Helper methods `GetStruct()` and `TryGetStruct()` exist, but they give out `ScriptStructTrait`, so that needs to be explained.
+
+- `Type` - An immutable identifier of the struct. It can be used for equality comparison.
+  - It is always `ScriptStructType`. It contains the struct members inside, but I don't recommend playing with it much.
+- `Value` - A dictionary where the key is the name of the member and the value is the member's value.
+  - Member value is presented as `ScriptTrait`, which doesn't have a `Value` exposed. There are more approaches, but `GetValue()` returning `object` is the easiest one.
+
+Writing out all members of a struct:
+
+```cs
+if (metadata.TryGetStruct("Complex", out var structTrait))
+{
+    foreach (var (name, trait) in structTrait.Value)
+    {
+        Console.WriteLine($"{name}: {trait.GetValue()}");
+    }
+}
+```
+
+Solving the flaw of nested structs:
+
+```cs
+if (src.TryGetStruct("Complex", out var structTrait))
+{
+    WriteStruct(structTrait);
+}
+        
+void WriteStruct(CScriptTraitsMetadata.ScriptStructTrait structTrait, int nesting = 0)
+{
+    foreach (var (name, trait) in structTrait.Value)
+    {
+        Console.Write($"{new string(' ', nesting)}{name}:");
+
+        if (trait is CScriptTraitsMetadata.ScriptStructTrait nestedStructTrait)
+        {
+            Console.WriteLine();
+            WriteStruct(nestedStructTrait, nesting: nesting + 1);
+            continue;
+        }
+                
+        Console.WriteLine($" {trait.GetValue()}");
+    }
+}
+```
+
+Arrays may not look nice either, but you can solve them in a similar way.
+
+If you wanna receive specific types, you can use either pattern matching on `GetValue()`:
+
+```cs
+if (src.TryGetStruct("Complex", out var structTrait))
+{
+    foreach (var (name, trait) in structTrait.Value)
+    {
+        switch (trait.GetValue())
+        {
+            case int intValue:
+                // Do something with int
+                break;
+            case float floatValue:
+                // Do something with float
+                break;
+            case IList<CScriptTraitsMetadata.ScriptTrait> list:
+                // Do something with list
+                break;
+            case IDictionary<CScriptTraitsMetadata.ScriptTrait, CScriptTraitsMetadata.ScriptTrait> dictionary:
+                // Do something with dictionary
+                break;
+            case IDictionary<string, CScriptTraitsMetadata.ScriptTrait> structMembers:
+                // Do something with struct members
+                break;
+        }
+    }
+}
+```
+
+Or you can go the efficient yet more confusing path:
+
+```cs
+if (src.TryGetStruct("Complex", out var structTrait))
+{
+    foreach (var (name, trait) in structTrait.Value)
+    {
+        switch (trait)
+        {
+            case CScriptTraitsMetadata.ScriptTrait<int> integerTrait:
+                int intValue = integerTrait.Value; // Do something with int
+                break;
+            case CScriptTraitsMetadata.ScriptTrait<float> realTrait:
+                float floatValue = realTrait.Value; // Do something with float
+                break;
+            case CScriptTraitsMetadata.ScriptArrayTrait arrayTrait:
+                IList<CScriptTraitsMetadata.ScriptTrait> list = arrayTrait.Value; // Do something with list
+                break;
+            case CScriptTraitsMetadata.ScriptDictionaryTrait dictionaryTrait:
+                IDictionary<CScriptTraitsMetadata.ScriptTrait, CScriptTraitsMetadata.ScriptTrait> dictionary = dictionaryTrait.Value; // Do something with dictionary
+                break;
+            case CScriptTraitsMetadata.ScriptStructTrait nestedStructTrait:
+                IDictionary<string, CScriptTraitsMetadata.ScriptTrait> structMembers = nestedStructTrait.Value; // Do something with struct
+                break;
+        }
+    }
+}
+```
 
 ## Migration from the old system to 1.1
 
 If you have been just using the `Declare()`, `Remove()`, and `ClearMetadata()` methods, you can safely update without any issues.
 
-TBA
+- Class `ScriptVariable` was renamed to `ScriptTrait`.
+  - `Name` is no longer part of the class. Use the key from the dictionary.
+  - `Value`'s alternative currently is the `GetValue()` method. This method is boxing the value from the `ScriptTrait<T> : ScriptTrait where T : notnull` class, so maybe it's preferred to pattern match with the generic class.
+- Property `List<ScriptVariable> Metadata` has been changed to `IDictionary<string, ScriptTrait> Traits`.
+  - Most of the arrays and lists have moved to the dictionary strategy where the key is always the `string` name of the trait, as that's the most commonly indexed way to get metadata.
+- Method `Get(string name)` returns the new `ScriptTrait` now.
+- Class `ScriptArray` was renamed to `ScriptArrayTrait` and heavily changed.
+  - `Reference` no longer exists.
+  - Instead of always using the dictionary, the behaviour was split into two classes, where `ScriptArrayTrait` uses `IList` and `ScriptDictionaryTrait` uses `IDictionary`, for a more straightforward experience.
+- Class `ScriptStruct` was renamed to `ScriptStructTrait` and the type-related properties have been migrated to `ScriptStructType`:
+  - `StructName` can be accessed with `((ScriptStructType)Type).Name`.
