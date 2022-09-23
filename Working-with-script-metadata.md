@@ -293,3 +293,4 @@ If you have been just using the `Declare()`, `Remove()`, and `ClearMetadata()` m
   - Instead of always using the dictionary, the behaviour was split into two classes, where `ScriptArrayTrait` uses `IList` and `ScriptDictionaryTrait` uses `IDictionary`, for a more straightforward experience.
 - Class `ScriptStruct` was renamed to `ScriptStructTrait` and the type-related properties have been migrated to `ScriptStructType`:
   - `StructName` can be accessed with `((ScriptStructType)Type).Name`.
+  - `Members` was transferred from an array to `IDictionary<string, ScriptTrait>` - similar, only indexable with member names instead of numbers.
