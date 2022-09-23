@@ -93,7 +93,7 @@ if (TryGetVec2("ScreenPos", out Vec2 value))
     Console.WriteLine(value);
 }
 
-if (TryGetVec2("WorldPos", out Vec3value))
+if (TryGetVec2("WorldPos", out Vec3 value))
 {
     Console.WriteLine(value);
 }
@@ -110,7 +110,7 @@ There are two approaches to this problem where you may prefer one over another d
 - Declare a struct with assigned values right away
 - Define a type first and then reuse that type on different struct traits (it's easier to manage multiple struct instances with different values across, but you still cannot pre-define default values currently)
 
-The first approach would look something like this:
+The other approach would look something like this:
 
 ```cs
 const string timeLimit = "TimeLimit"; // To not repeat strings
@@ -139,7 +139,7 @@ metadata.Declare("Complex2", structTrait2);
 
 It does not give a whole lot of benefits, as you have to set the members by repeating the strings anyway, but if you have a case where you wanna set only a few members of a struct multiple times, this becomes ideal.
 
-The second approach is much shorter and very often more viable:
+The first approach is much shorter and very often more viable:
 
 ```cs
 var structTrait = CScriptTraitsMetadata.CreateStruct("SComplexStruct")
