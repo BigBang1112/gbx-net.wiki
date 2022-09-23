@@ -108,10 +108,73 @@ For dictionaries, the methods are called `GetXYAssociativeArray(string name)` an
 There are two approaches to this problem where you may prefer one over another depending on your situation:
 
 - Declare a struct with assigned values right away
-- Define a type first and then reuse that type on different struct traits (it's easier to manage multiple struct instances with different values accross, but you still cannot pre-define default values currently)
+- Define a type first and then reuse that type on different struct traits (it's easier to manage multiple struct instances with different values across, but you still cannot pre-define default values currently)
 
-TBA
+The first approach would look something like this:
 
-## Migration from old system to 1.1
+```cs
+const string timeLimit = "TimeLimit"; // To not repeat strings
+
+// Define a struct type builder that you wanna reuse in multiple cases
+var structTypeBuilder = CScriptTraitsMetadata.DefineStruct("SComplexStruct")
+    .WithBoolean("IsValid")
+    .WithInteger(timeLimit)
+    .WithReal("Percentage")
+    .WithText("OriginalLogin");
+
+// Set TimeLimit to 60000, while rest will stay at default values
+var structTrait = structTypeBuilder.Set() // Use Set() on type builder to instantiate
+    .WithInteger(timeLimit, 60000)
+    .Build();
+
+// Set TimeLimit to 33333, while rest will stay at default values
+var structTrait2 = structTypeBuilder.Set() // Use Set() on type builder to instantiate
+    .WithInteger(timeLimit, 33333)
+    .Build();
+
+// Declare them
+src.Declare("Complex", structTrait);
+src.Declare("Complex2", structTrait2);
+```
+
+It does not give a whole lot of benefits, as you have to set the members by repeating the strings anyway, but if you have a case where you wanna set only a few members of a struct multiple times, this becomes ideal.
+
+The second approach is much shorter and very often more viable:
+
+```cs
+var structTrait = CScriptTraitsMetadata.CreateStruct("SComplexStruct")
+    .WithBoolean("IsValid", true)
+    .WithInteger("TimeLimit", 60000)
+    .WithReal("Percentage", 0.6547f)
+    .WithText("OriginalLogin", "bigbang1112")
+    .Build();
+        
+src.Declare("Complex", structTrait);
+```
+
+### Defining a struct in a struct
+
+The builder pattern (fluent API) allows to chain structs in structs. But note that recursion is not possible (you can attempt it, but it won't work ingame).
+
+```cs
+var structTrait = CScriptTraitsMetadata.CreateStruct("SComplexStruct")
+    .WithBoolean("IsValid", true)
+    .WithInteger("TimeLimit", 60000)
+    .WithStruct("MoreComplex", CScriptTraitsMetadata.CreateStruct("SMoreComplexStruct")
+        .WithText("Name", "Very complex indeed")
+        .WithVec3("Position", default)
+        .WithInt2("Whatever", (1, 2)))
+    .WithReal("Percentage", 0.6547f)
+    .WithText("OriginalLogin", "bigbang1112")
+    .Build();
+        
+src.Declare("Complex", structTrait);
+```
+
+## Receiving a struct
+
+## Migration from the old system to 1.1
+
+If you have been just using the `Declare()`, `Remove()`, and `ClearMetadata()` methods, you can safely update without any issues.
 
 TBA
