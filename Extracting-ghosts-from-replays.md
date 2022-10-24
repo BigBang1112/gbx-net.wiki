@@ -30,7 +30,7 @@ void ExtractGhost(CGameCtnGhost ghost)
 
 > `GhostUid` member is the easiest way to get a unique identifier. However, the format of this value varies throughout different Trackmania versions. It's still an unsure parameter, like many others over the entire library.
 
-> For inspiration, format of the file name that is used in World Record Report project is `[MapUid]_[RaceTime]_[GhostLogin].Ghost.Gbx`. Be aware that this format is not ideal if want to get the map UID from the file name itself - underscore isn't a great splitter.
+> For inspiration, format of the file name that is used in World Record Report project is `[MapUid]_[RaceTime]_[GhostLogin].Ghost.Gbx`. Be aware that this format is not ideal if you want to get the map UID from the file name itself - underscore isn't a great splitter.
 
 ## Finding all of the `CGameCtnGhost` inside the replay
 
