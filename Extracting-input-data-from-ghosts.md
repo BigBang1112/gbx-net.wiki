@@ -22,9 +22,20 @@ Here is a list of all the possible state (input) names:
 - `_FakeIsRaceRunning` [`ControlEntry`] - Tells the point in time where the acceleration/brake becomes active.
 - `_FakeFinishLine` [`ControlEntry`] - Tells the point in time where the brake becomes active and acceleration inactive.
 - `Accelerate` [`ControlEntry`] - Digital acceleration aka the Up key (true/false means on/off).
-- `Gas` [`ControlEntryAnalog`] - Analog acceleration/brake, where `1` is full acceleration and `-1` is full brake.
+- `AccelerateReal` [`ControlEntryAnalog`] - Analog acceleration (range 0-1).
+- `Brake` [`ControlEntry`] - Digital brake aka the Down key (true/false means on/off).
+- `BrakeReal` [`ControlEntryAnalog`] - Analog brake (range 0-1).
+- `Gas` [`ControlEntryAnalog`] - Analog acceleration/brake, where 1 is full acceleration and -1 is full brake.
+- `Horn` [`ControlEntry`] - Horn key aka Num 0 by default.
+- `Respawn` [`ControlEntry`] - Respawn key aka Enter/Backspace by default.
+- `Steer` [`ControlEntryAnalog`] - Analog steering.
+- `Steer (analog)` [`ControlEntryAnalog`] - Old name for `Steer`.
 - `SteerLeft` [`ControlEntry`] - Digital left steering aka the Left key (true/false means press/release).
 - `SteerRight` [`ControlEntry`] - Digital right steering aka the Right key (true/false means press/release).
+- `Steer left` [`ControlEntry`] - Old name for `SteerLeft`.
+- `Steer right` [`ControlEntry`] - Old name for `SteerRight`.
+
+> You may know different names of these states, but those are the official names. There's no personal choice involved.
 
 ## Extracting inputs from TM1.0/TMO/TMS/TMNESWC replays
 
