@@ -2,7 +2,7 @@ Replay and ghost contain validation data that is used to, obviously, validate th
 
 This automatic validation method does not work for slow motion, so in these cases, you would rather wanna see the inputs visually to see if they are humanly doable. Or, you just want to know how people drive certain tracks or utilize the input list in different ways.
 
-## Extracting inputs from TMU/TMUF/TM2 ghosts
+## Extracting inputs from TMU/TMNF/TMUF/TM2 ghosts
 
 Inputs in these games are stored in the object of the **`CGameCtnGhost` class**. If you're working with a replay, you need to get to the ghost object first.
 
