@@ -37,7 +37,13 @@ Here is a list of all the possible state (input) names:
 
 > You may know different names of these states, but the ones above are the official names. There's no personal choice involved.
 
-## Extracting inputs from TM1.0/TMO/TMS/TMNESWC replays
+This is the rough approach to go about reading them:
+
+```cs
+// example
+```
+
+### Extracting inputs from TM1.0/TMO/TMS/TMNESWC replays
 
 Inputs in these games are stored in the object of the **`CGameCtnReplayInfo` class**.
 
