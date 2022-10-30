@@ -35,7 +35,7 @@ Here is a list of all the possible state (input) names:
 - `Steer left` [`ControlEntry`] - Old name for `SteerLeft`.
 - `Steer right` [`ControlEntry`] - Old name for `SteerRight`.
 
-> You may know different names of these states, but those are the official names. There's no personal choice involved.
+> You may know different names of these states, but the ones above are the official names. There's no personal choice involved.
 
 ## Extracting inputs from TM1.0/TMO/TMS/TMNESWC replays
 
