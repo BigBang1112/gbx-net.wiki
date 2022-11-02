@@ -37,11 +37,44 @@ Here is a list of all the possible state (input) names:
 
 > You may know different names of these states, but the ones above are the official names. There's no personal choice involved.
 
-This is the rough approach to go about reading them:
+This is the rough approach to go about reading them.
+
+> The inputs are pretty much always ordered by timestamp, but it's something to not completely rely on. In older games, this may be much less often the case.
 
 ```cs
-// example
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+
+// Taking just the first ghost makes thing cleaner
+var ghost = replay.GetGhosts().FirstOrDefault();
+
+if (ghost is null)
+{
+    throw new Exception("No ghost found.");
+}
+
+if (ghost.ControlEntries is not null)
+{
+    // Loop through all inputs
+    foreach (ControlEntry input in ghost.ControlEntries)
+    {
+        // Input can be analog or digital
+        if (input is ControlEntryAnalog analogInput)
+        {
+            // Using IsEnabled won't make a whole lot of sense in this case
+            Console.WriteLine($"{input.Time} {input.Name} {analogInput.Value}");
+        }
+        else
+        {
+            // Typical on/off state
+            Console.WriteLine($"{input.Time} {input.Name} {input.IsEnabled}");
+        }
+    }
+}
 ```
+
+You can filter these inputs as much as you wish by simple conditions in the `foreach` or with LINQ.
+
+The ghost also has a member called `EventDuration` which tells the length of the captured period of input events. It is presented in `TimeInt32` format.
 
 ### Extracting inputs from TM1.0/TMO/TMS/TMNESWC replays
 
@@ -50,8 +83,48 @@ Inputs in these games are stored in the object of the **`CGameCtnReplayInfo` cla
 Getting the inputs from these kinds of replays is almost exactly the same as in TMU/TMUF/TM2, except you don't access the `CGameCtnGhost.ControlEntries`, but **the `CGameCtnReplayInfo.ControlEntries`**.
 
 ```cs
-// example
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+
+if (replay.ControlEntries is not null)
+{
+    foreach (ControlEntry input in replay.ControlEntries)
+    {
+        if (input is ControlEntryAnalog analogInput)
+        {
+            Console.WriteLine($"{input.Time} {input.Name} {analogInput.Value}");
+        }
+        else
+        {
+            Console.WriteLine($"{input.Time} {input.Name} {input.IsEnabled}");
+        }
+    }
+}
 ```
 
 > If the replay has multiple ghosts inside, there's still only one member to use to store inputs. This has changed since TMU due to its flaws.
 
+## Extracting inputs from TM2020 replays
+
+Since GBX.NET 1.1.0, the `CGameCtnGhost` `0x01D` chunk has been a major focus and some behaviors have been recognized.
+
+It is possible to read inputs from runs that have **an unbound mouse.**
+
+> Not all TM2020 kinds of inputs may be supported - the focused version at the moment is `_2020_07_20`. All runs before this date have a high chance of being unstable.
+
+The focused property is the `CGameCtnGhost.PlayerInputs` (class `PlayerInputData`).
+
+The storage of data is tick-based. The number of counted ticks can be seen with the `Ticks` property, which is used to determine the correct length of data, as the data is stored via bits, not bytes.
+
+The GBX.NET API introduces the `InputChanges` list which behaves similarly to the `ControlEntry` class, but the possible state changes are all merged into a single object. **This could change in the future if more mistakes are found in our understanding of the TM2020 code.**
+
+An input change includes `Timestamp` in `TimeInt32` format and the `IsRespawn` property to tell if the input event was the Respawn event. 
+
+An input change **can** include the change of any of these (the property won't be null in that case):
+- `Steer` - the range will be between 127 to -127 (`sbyte`).
+- `Gas` - The acceleration button/key was pressed (true) or released (false)
+- `Brake` - The brake button/key was pressed (true) or released (false)
+- `Horn` - The horn button/key was pressed (true) or released (false)
+
+## Extracting inputs from Shootmania
+
+Shootmania follows a similar data structure to TM2020. The current latest version is `_2017_09_12`, however, this version hasn't been yet bruteforced nor read from the code. Feel free to contribute to that.
