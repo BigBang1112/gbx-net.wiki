@@ -105,7 +105,7 @@ if (replay.ControlEntries is not null)
 
 ## Extracting inputs from TM2020 replays
 
-Since GBX.NET 1.1.0, the `CGameCtnGhost` `0x01D` chunk has been a major focus and some behaviors have been recognized.
+**Since GBX.NET 1.1.0**, the `CGameCtnGhost` `0x01D` chunk has been a major focus and some behaviors of TM2020 inputs have been recognized.
 
 It is possible to read inputs from runs that have **an unbound mouse.**
 
@@ -124,6 +124,78 @@ An input change **can** include the change of any of these (the property won't b
 - `Gas` - The acceleration button/key was pressed (true) or released (false)
 - `Brake` - The brake button/key was pressed (true) or released (false)
 - `Horn` - The horn button/key was pressed (true) or released (false)
+
+Example:
+
+```cs
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+
+// Taking just the first ghost makes thing cleaner
+var ghost = replay.GetGhosts().FirstOrDefault();
+
+if (ghost is null)
+{
+    throw new Exception("No ghost found.");
+}
+
+// There could be multiple sets of inputs, but I haven't seen more than one just yet
+var playerInputs = ghost.PlayerInputs.FirstOrDefault();
+
+if (playerInputs is null)
+{
+    throw new Exception("No player inputs found.");
+}
+
+var startOffset = playerInputs.StartOffset ?? TimeInt32.Zero;
+
+var tempGas = default(bool?);
+var tempBrake = default(bool?);
+var tempHorn = default(bool?);
+
+foreach (var inputChange in playerInputs.InputChanges)
+{
+    var timestamp = inputChange.Timestamp + startOffset;
+
+    if (inputChange.Steer is null)
+    {
+        if (inputChange.Horn.HasValue && inputChange.Horn != tempHorn)
+        {
+            Console.WriteLine($"{inputChange.Timestamp} Horn {inputChange.Horn}");
+            tempHorn = inputChange.Horn.Value;
+        }
+
+        if (inputChange.IsRespawn)
+        {
+            Console.WriteLine($"{inputChange.Timestamp} Respawn");
+        }
+
+        continue;
+    }
+
+    if (inputChange.Gas.HasValue && inputChange.Gas != tempGas)
+    {
+        Console.WriteLine($"{inputChange.Timestamp} Gas {inputChange.Gas}");
+        tempGas = inputChange.Gas.Value;
+    }
+
+    if (inputChange.Brake.HasValue && inputChange.Brake != tempBrake)
+    {
+        Console.WriteLine($"{inputChange.Timestamp} Brake {inputChange.Brake}");
+        tempBrake = inputChange.Brake.Value;
+    }
+
+    if (inputChange.Steer == 0)
+    {
+        continue;
+    }
+        
+    var steer = inputChange.Steer.Value / 127f;
+    
+    Console.WriteLine($"{inputChange.Timestamp} Steer {steer}");
+}
+```
+
+> It is also possible to read ghost inputs from ghost visual samples in some way, however, the precision is decreased from 100 ticks to 20 ticks.
 
 ## Extracting inputs from Shootmania
 
