@@ -37,9 +37,7 @@ Here is a list of all the possible state (input) names:
 
 > You may know different names of these states, but the ones above are the official names. There's no personal choice involved.
 
-This is the rough approach to go about reading them.
-
-> The inputs are pretty much always ordered by timestamp, but it's something to not completely rely on. In older games, this may be much less often the case.
+This is the rough approach to go about reading them:
 
 ```cs
 var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
@@ -71,6 +69,8 @@ if (ghost.ControlEntries is not null)
     }
 }
 ```
+
+> The inputs are pretty much always ordered by timestamp, but it's something to not completely rely on. In older games, this may be much less often the case.
 
 You can filter these inputs as much as you wish by simple conditions in the `foreach` or with LINQ.
 
