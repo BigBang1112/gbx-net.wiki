@@ -38,4 +38,4 @@
 ### External
 
 - **Gbx from noob to master**
-- **[Reading chunks in your parser](Reading-chunks-in-your-parser)**
+- **Reading chunks in your parser**
