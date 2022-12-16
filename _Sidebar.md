@@ -1,6 +1,7 @@
 ![GBX.NET](https://github.com/BigBang1112/gbx-net/raw/master/logo_shadow.png)
 - **[Home](Home)**
 - **[Essentials](Essentials)**
+- **[Breaking changes](Breaking-changes)**
 
 ### Practical
 
