@@ -244,4 +244,4 @@ An input change can include the change of any of these (the property won't be nu
 - `ActionSlot4`
 - `Use1`
 - `Use2`
-- `Menu`
+- `Menu` (Esc key)
