@@ -115,7 +115,7 @@ The focused property is the `CGameCtnGhost.PlayerInputs` (class `PlayerInputData
 
 The storage of data is tick-based. The number of counted ticks can be seen with the `Ticks` property, which is used to determine the correct length of data, as the data is stored via bits, not bytes.
 
-The GBX.NET API introduces the `InputChanges` list which behaves similarly to the `ControlEntry` class, but the possible state changes are all merged into a single struct.
+The GBX.NET API introduces the `InputChanges` list which behaves similarly to the `ControlEntry` class, but the possible state changes are all merged into a single `IInputChange` interface (in case of TM2020, `TrackmaniaInputChange` struct).
 
 An input change includes `Tick` as integer and `Timestamp` in `TimeInt32` format. 
 
@@ -156,7 +156,7 @@ var tempGas = default(bool?);
 var tempBrake = default(bool?);
 var tempHorn = default(bool?);
 
-foreach (var inputChange in playerInputs.InputChanges)
+foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.PlayerInputData.TrackmaniaInputChange>())
 {
     var timestamp = inputChange.Timestamp + startOffset;
 
@@ -173,12 +173,12 @@ foreach (var inputChange in playerInputs.InputChanges)
 
     if (inputChange.MouseAccuX.HasValue)
     {
-        Console.WriteLine($"Mouse X: {inputChange.MouseAccuX}");
+        Console.WriteLine($"{inputChange.Timestamp} Mouse X: {inputChange.MouseAccuX}");
     }
 
     if (inputChange.MouseAccuY.HasValue)
     {
-        Console.WriteLine($"Mouse Y: {inputChange.MouseAccuY}");
+        Console.WriteLine($"{inputChange.Timestamp} Mouse Y: {inputChange.MouseAccuY}");
     }
 
     if (inputChange.Steer is null)
@@ -213,4 +213,35 @@ foreach (var inputChange in playerInputs.InputChanges)
 
 ## Extracting inputs from Shootmania
 
-Shootmania follows a similar data structure to TM2020. The current latest version is `_2017_09_12`, however, this version hasn't been yet bruteforced nor read from the code. Feel free to contribute to that.
+Shootmania follows a similar data structure to TM2020. The current latest version is `_2017_09_12`.
+
+The struct to distinguish Shootmania changes is called `ShootmaniaInputChange`.
+
+```cs
+foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.PlayerInputData.ShootmaniaInputChange>())
+{
+   // look for some changes...
+}
+```
+
+See above how you can handle the changes as an example.
+
+An input change can include the change of any of these (the property won't be null in that case):
+- `Strafe` (`None`, `Left`, or `Right`)
+- `Walk` (`None`, `Forward`, or `Backward`)
+- `Vertical` (unknown; values: 0, 1, 3)
+- `Jump`
+- `Horn`
+- `IsGunTrigger` (primary fire)
+- `IsAction` (secondary fire? right click basically)
+- `Respawn` (the Backspace variant)
+- `FreeLook`
+- `Fly` (the F key in map editor)
+- `Camera2`
+- `ActionSlot1`
+- `ActionSlot2`
+- `ActionSlot3`
+- `ActionSlot4`
+- `Use1`
+- `Use2`
+- `Menu`
