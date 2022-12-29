@@ -237,7 +237,7 @@ An input change can include the change of any of these (the property won't be nu
 - `Respawn` (the Backspace variant)
 - `FreeLook`
 - `Fly` (the F key in map editor)
-- `Camera2`
+- `Camera2` (the only tracked camera key recognized at the moment)
 - `ActionSlot1`
 - `ActionSlot2`
 - `ActionSlot3`
