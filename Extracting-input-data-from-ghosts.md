@@ -105,25 +105,29 @@ if (replay.ControlEntries is not null)
 
 ## Extracting inputs from TM2020 replays
 
-**Since GBX.NET 1.1.0**, the `CGameCtnGhost` `0x01D` chunk has been a major focus and some behaviors of TM2020 inputs have been recognized.
+**Since GBX.NET 1.1.0**, the `CGameCtnGhost` `0x01D` chunk has been a major focus and many behaviors of TM2020 inputs have been recognized.
 
-It is possible to read inputs from runs that have **an unbound mouse.**
+It is possible to read inputs from all sorts of runs **since GBX.NET 1.1.1**.
 
-> Not all TM2020 kinds of inputs may be supported - the focused version at the moment is `_2020_07_20`. All runs before this date have a high chance of being unstable.
+> Not all TM2020 kinds of inputs may be supported at the moment - the focused version at the moment is `_2020_07_20`. All runs before this date have a high chance of being unstable.
 
 The focused property is the `CGameCtnGhost.PlayerInputs` (class `PlayerInputData`).
 
 The storage of data is tick-based. The number of counted ticks can be seen with the `Ticks` property, which is used to determine the correct length of data, as the data is stored via bits, not bytes.
 
-The GBX.NET API introduces the `InputChanges` list which behaves similarly to the `ControlEntry` class, but the possible state changes are all merged into a single object. **This could change in the future if more mistakes are found in our understanding of the TM2020 code.**
+The GBX.NET API introduces the `InputChanges` list which behaves similarly to the `ControlEntry` class, but the possible state changes are all merged into a single struct.
 
-An input change includes `Timestamp` in `TimeInt32` format and the `IsRespawn` property to tell if the input event was the Respawn event. 
+An input change includes `Tick` as integer and `Timestamp` in `TimeInt32` format. 
 
-An input change **can** include the change of any of these (the property won't be null in that case):
+An input change can include the change of any of these (the property won't be null in that case):
 - `Steer` - the range will be between 127 to -127 (`sbyte`).
 - `Gas` - The acceleration button/key was pressed (true) or released (false)
 - `Brake` - The brake button/key was pressed (true) or released (false)
+- `Respawn` - The respawn button/key was pressed **at that moment**
 - `Horn` - The horn button/key was pressed (true) or released (false)
+- `MouseAccuX` - Some form of mouse position on the X axis (`ushort`)
+- `MouseAccuY` - Some form of mouse position on the Y axis (`ushort`)
+- Probably a lot more undiscovered
 
 Example:
 
@@ -156,19 +160,29 @@ foreach (var inputChange in playerInputs.InputChanges)
 {
     var timestamp = inputChange.Timestamp + startOffset;
 
+    if (inputChange.Horn.HasValue && inputChange.Horn != tempHorn)
+    {
+        Console.WriteLine($"{inputChange.Timestamp} Horn {inputChange.Horn}");
+        tempHorn = inputChange.Horn.Value;
+    }
+
+    if (inputChange.Respawn)
+    {
+        Console.WriteLine($"{inputChange.Timestamp} Respawn");
+    }
+
+    if (inputChange.MouseAccuX.HasValue)
+    {
+        Console.WriteLine($"Mouse X: {inputChange.MouseAccuX}");
+    }
+
+    if (inputChange.MouseAccuY.HasValue)
+    {
+        Console.WriteLine($"Mouse Y: {inputChange.MouseAccuY}");
+    }
+
     if (inputChange.Steer is null)
     {
-        if (inputChange.Horn.HasValue && inputChange.Horn != tempHorn)
-        {
-            Console.WriteLine($"{inputChange.Timestamp} Horn {inputChange.Horn}");
-            tempHorn = inputChange.Horn.Value;
-        }
-
-        if (inputChange.IsRespawn)
-        {
-            Console.WriteLine($"{inputChange.Timestamp} Respawn");
-        }
-
         continue;
     }
 
