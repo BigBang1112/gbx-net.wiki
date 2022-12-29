@@ -213,7 +213,7 @@ foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.Playe
 
 ## Extracting inputs from Shootmania
 
-Shootmania follows a similar data structure to TM2020. The current latest version is `_2017_09_12`.
+Shootmania follows a (roughly?) similar data structure to TM2020, but most importantly, the GBX.NET API is similar. The current latest version is `_2017_09_12`.
 
 The struct to distinguish Shootmania changes is called `ShootmaniaInputChange`.
 
