@@ -80,7 +80,7 @@ The ghost also has a member called `EventDuration` which tells the length of the
 
 Inputs in these games are stored in the object of the **`CGameCtnReplayRecord` class**.
 
-Getting the inputs from these kinds of replays is almost exactly the same as in TMU/TMUF/TM2, except you don't access the `CGameCtnGhost.ControlEntries`, but **the `CGameCtnReplayInfo.ControlEntries`**.
+Getting the inputs from these kinds of replays is almost exactly the same as in TMU/TMUF/TM2, except you don't access the `CGameCtnGhost.ControlEntries`, but **the `CGameCtnReplayRecord.ControlEntries`**.
 
 ```cs
 var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
