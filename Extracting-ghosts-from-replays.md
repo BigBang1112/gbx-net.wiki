@@ -36,8 +36,21 @@ void ExtractGhost(CGameCtnGhost ghost)
 
 A good pattern to get all of the available ghosts is to first check for the `Ghosts` member and then for the `Clip` member.
 
+However, in recent GBX.NET, `GetGhosts()` method exists, which can also read through the `Clip`, so the code can be reduced:
+
 ```cs
-foreach (CGameCtnGhost ghost in replay.Ghosts)
+foreach (CGameCtnGhost ghost in replay.GetGhosts())
+{
+    ExtractGhost(ghost);
+}
+```
+
+### Reading traditionally
+
+Without the use of the `GetGhosts()` helper, the code would look something like this
+
+```cs
+foreach (CGameCtnGhost ghost in replay.Ghosts!)
 {
     ExtractGhost(ghost);
 }
@@ -47,8 +60,6 @@ if (replay.Clip is not null) // C# 9+, otherwise use "!= null"
     // What to do here??
 }
 ```
-
-### Reading through clips
 
 Clips have this nesting pattern:
 
@@ -81,7 +92,23 @@ if (replay.Clip is not null) // C# 9+, otherwise use "!= null"
 
 This should do the required job after executing the code. If you get any exceptions that aren't related to LZO, don't hesitate to report them in issues or on my Discord.
 
-# Final code
+# Final shorter code
+
+```cs
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+
+foreach (CGameCtnGhost ghost in replay.GetGhosts())
+{
+    ExtractGhost(ghost);
+}
+
+void ExtractGhost(CGameCtnGhost ghost)
+{
+    ghost.Save($"{ghost.GhostUid}.Ghost.Gbx");
+}
+```
+
+# Final "traditional" code
 
 ```cs
 var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
