@@ -9,5 +9,3 @@ TODO
   - `TrackmaniaInputChange` property `IsRespawn` was changed to `Respawn`
 - `CGameCtnCollector` property `Author` was changed to `Ident` (to apply namings considered from asserts in the code)
 - `CGameCtnGhost.Data` property `NodeID` was changed to `SavedMobilClassId`
-
-TODO
