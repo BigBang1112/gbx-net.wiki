@@ -7,5 +7,6 @@ TODO
 - `CGameCtnGhost.PlayerInputData`:
   - `InputChange` class has been changed to `TrackmaniaInputChange`
   - `TrackmaniaInputChange` property `IsRespawn` was changed to `Respawn`
+- `CGameCtnCollector` property `Author` was changed to `Ident` (to apply namings considered from asserts in the code)
 
 TODO
