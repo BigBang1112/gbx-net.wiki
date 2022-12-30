@@ -113,7 +113,7 @@ void ExtractGhost(CGameCtnGhost ghost)
 ```cs
 var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
-foreach (CGameCtnGhost ghost in replay.Ghosts)
+foreach (CGameCtnGhost ghost in replay.Ghosts!)
 {
     ExtractGhost(ghost);
 }
