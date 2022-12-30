@@ -10,7 +10,7 @@ var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.G
 
 Ghosts can appear strictly part of the replay (in the `replay.Ghosts` member) or part of the MediaTracker clip (in the `replay.Clip` member). For maximum flexibility, you should always check both places.
 
-- `Ghosts` shouldn't be ever `null`, no need for `null` checks.
+- `Ghosts` should be `null` only if you're parsing the header using `Parse...Header()`. No need for `null` checks if you're doing the full parse.
 - `Clip` can be `null` if there's no custom MediaTracker work done to the replay. Always check for null first.
 
 > I recommend using the `<Nullable>enable</Nullable>` csproj attribute, as it makes things many times easier with null checking. GBX.NET fully supports the nullable reference type idea.
