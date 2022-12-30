@@ -5,7 +5,7 @@ TODO
 # 1.1.1
 
 - `CGameCtnGhost.PlayerInputData`:
-  - `InputChange` has been moved to `TrackmaniaInputChange`
+  - `InputChange` class has been changed to `TrackmaniaInputChange`
   - `TrackmaniaInputChange` property `IsRespawn` was changed to `Respawn`
 
 TODO
