@@ -6,4 +6,4 @@ Before you start going through practical tutorials, I highly recommend you check
 
 Thank you for your interest. If you don't like this parser or you're just interested, I've prepared [documentation to get you started with parsing Gbx](GBX-from-noob-to-master). To see how you can read all of the already known chunks, there's also a dedicated page [here](Reading-chunks-in-your-parser).
 
-Working with binary files was my dream as a kid and this dream has come true thanks to this project.
+Working with mysterious binary files was my dream as a kid and this dream has come true thanks to this project.
