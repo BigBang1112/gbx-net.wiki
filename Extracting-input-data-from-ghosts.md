@@ -127,14 +127,16 @@ An input change can include the change of any of these (the property won't be nu
 - `Horn` - The horn button/key was pressed (true) or released (false)
 - `MouseAccuX` - Some form of mouse position on the X axis (`ushort`)
 - `MouseAccuY` - Some form of mouse position on the Y axis (`ushort`)
-- `ActionSlot1` - Action key 1
-- `ActionSlot2` - Action key 2
-- `ActionSlot3` - Action key 3
-- `ActionSlot4` - Action key 4
-- `ActionSlot5` - Action key 5
-- (?) `ActionSlot6` - Action key 6 (not yet verified)
-- (?) `ActionSlot7` - Action key 7 (not yet verified)
-- (?) `ActionSlot8` - Action key 8 (not yet verified)
+- `ActionSlot1` - Removed Action key
+- `ActionSlot2` - New **Action key 1**
+- `ActionSlot3` - Removed Action key
+- `ActionSlot4` - New **Action key 2**
+- `ActionSlot5` - Removed Action key
+- `ActionSlot6` - New **Action key 3**
+- `ActionSlot7` - Removed Action key
+- `ActionSlot8` - New **Action key 4**
+- `ActionSlot9` - Removed Action key
+- `ActionSlot0` - New **Action key 5**
 - `FreeLook` - Look back key
 - `SecondaryRespawn` - Respawn key that resets your velocity without having to double press `Respawn`
 
