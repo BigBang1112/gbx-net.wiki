@@ -12,6 +12,6 @@ TODO
 
 # 1.1.2
 
-- `CGameCtnGhost.LightTrailColor` type `Vec3` has been changed to `Vec3?`
+- `CGameCtnGhost` property `LightTrailColor` type `Vec3` has been changed to `Vec3?`
 
 TODO
