@@ -2,7 +2,7 @@ Replay and ghost contain validation data that is used to, obviously, validate th
 
 This automatic validation method does not work for slow motion, so in these cases, you would rather wanna see the inputs visually to see if they are humanly doable. Or, you just want to know how people drive certain tracks or utilize the input list in different ways.
 
-# THIS DOCUMENTATION IS CURRENTLY OUTDATED AND USES OLD METHODS. UPDATES SOON
+# THIS DOCUMENTATION IS CURRENTLY OUTDATED AND USES OLD METHODS THAT WILL BECOME OBSOLETE. UPDATES SOON
 
 ## Extracting inputs from TMU/TMNF/TMUF/TM2 ghosts
 
