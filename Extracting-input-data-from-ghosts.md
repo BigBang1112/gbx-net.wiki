@@ -349,7 +349,8 @@ Here is a list of all the currently recognized input (struct) names:
 - `Fly` [`IInputState`] - The F key in map editor.
 - `Camera2` [`IInputState`] - The only tracked camera key recognized at the moment.
 - `Jump` [`IInputState`]
-- `ActionSlot` [`IInputState`] - 0 to 4 possible slots.
+- `ActionSlot` [`IInputState`] - 1 to 4.
+- `Use` [`IInputState`] - 1 and 2.
 - `Menu` [`IInputState`] - Esc key.
 - `Horn` [`IInputState`]
 - `Respawn` [`IInputState`] - Backspace key.
