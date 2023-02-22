@@ -48,34 +48,34 @@ if (ghost.Inputs is not null)
     // Loop through all inputs
     foreach (IInput input in ghost.Inputs)
     {
-		// Do something with specific inputs
+        // Do something with specific inputs
 
-		// Pattern matching via switch
-		switch (input)
-		{
-			case Accelerate accel:
-				var pressed = accel.Pressed;
-				break;
-			case IInputSteer steer:
-				var pureSteer = steer.Value; // represents -65536 to 65536 steer range
-				var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
-				break;
-		}
+        // Pattern matching via switch
+        switch (input)
+        {
+            case Accelerate accel:
+                var pressed = accel.Pressed;
+                break;
+            case IInputSteer steer:
+                var pureSteer = steer.Value; // represents -65536 to 65536 steer range
+                var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
+                break;
+        }
 
-		// Pattern matching via if statement
-		if (input is Respawn respawn)
-		{
-			// special Respawn logic
-		}
+        // Pattern matching via if statement
+        if (input is Respawn respawn)
+        {
+            // special Respawn logic
+        }
 
-		// Advanced pattern matching
-		if (input is IInputSteer { Value < 10000 } steerUnder10000)
-		{
-			// something
-		}
+        // Advanced pattern matching
+        if (input is IInputSteer { Value < 10000 } steerUnder10000)
+        {
+            // something
+        }
         
-		// Print out the input string representation
-		Console.WriteLine(input.ToString());
+        // Print out the input string representation
+        Console.WriteLine(input.ToString());
     }
 }
 ```
@@ -97,13 +97,13 @@ var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.G
 
 if (replay.Inputs is not null)
 {
-	// Loop through all inputs
+    // Loop through all inputs
     foreach (IInput input in replay.Inputs)
     {
-		// For filtering options, see code example above
+        // For filtering options, see code example above
 
         // Print out the input string representation
-		Console.WriteLine(input.ToString());
+        Console.WriteLine(input.ToString());
     }
 }
 ```
@@ -182,37 +182,37 @@ var tempHorn = default(bool?);
 
 foreach (IInput input in playerInputs.Inputs)
 {
-	// Do something with specific inputs
+    // Do something with specific inputs
 
-	// NOTE: StartOffset is not currently included in IInput structs and needs to be adjusted
+    // NOTE: StartOffset is not currently included in IInput structs and needs to be adjusted
     var timestamp = input.Timestamp + startOffset;
 
-	// Pattern matching via switch
-	switch (input)
-	{
-		case Accelerate accel:
-			var pressed = accel.Pressed;
-			break;
-		case IInputSteer steer:
-			var pureSteer = steer.Value; // represents -65536 to 65536 steer range
-			var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
-			break;
-	}
+    // Pattern matching via switch
+    switch (input)
+    {
+        case Accelerate accel:
+            var pressed = accel.Pressed;
+            break;
+        case IInputSteer steer:
+            var pureSteer = steer.Value; // represents -65536 to 65536 steer range
+            var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
+            break;
+    }
 
-	// Pattern matching via if statement
-	if (input is RespawnTM2020 respawn)
-	{
-		// special Respawn logic
-	}
+    // Pattern matching via if statement
+    if (input is RespawnTM2020 respawn)
+    {
+        // special Respawn logic
+    }
 
-	// Advanced pattern matching
-	if (input is IInputSteer { Value < 10 } steerUnder10)
-	{
-		// something
-	}
-	
-	// Print out the input string representation, using a timestamp relative to 0
-	Console.WriteLine(input.ToString());
+    // Advanced pattern matching
+    if (input is IInputSteer { Value < 10 } steerUnder10)
+    {
+        // something
+    }
+    
+    // Print out the input string representation, using a timestamp relative to 0
+    Console.WriteLine(input.ToString());
 }
 ```
 
