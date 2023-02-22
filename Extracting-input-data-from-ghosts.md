@@ -335,7 +335,7 @@ Shootmania follows a (roughly?) similar data structure to TM2020, but most impor
 
 You can read the inputs with the `Inputs` property.
 
-[See above how you can handle them as an example.](#extracting-inputs-from-tm2020-replays) One difference is that `StartOffset` is not utilized in Shootmania.
+[See above how you can handle them as an example.](#inputs-approach) One difference is that `StartOffset` is not utilized in Shootmania.
 
 Here is a list of all the currently recognized input (struct) names:
 
@@ -368,7 +368,7 @@ foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.Playe
 }
 ```
 
-[See above how you can handle the changes as an example.](#extracting-inputs-from-tm2020-replays) One difference is that `StartOffset` is not utilized in Shootmania.
+[See above how you can handle the changes as an example.](#inputchanges-approach) One difference is that `StartOffset` is not utilized in Shootmania.
 
 An input change can include the change of any of these (the property won't be null in that case):
 - `MouseAccuX` - Some form of mouse position on the X axis (`ushort`)
