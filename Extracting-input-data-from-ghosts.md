@@ -2,49 +2,40 @@ Replay and ghost contain validation data that is used to, obviously, validate th
 
 This automatic validation method does not work for slow motion, so in these cases, you would rather wanna see the inputs visually to see if they are humanly doable. Or, you just want to know how people drive certain tracks or utilize the input list in different ways.
 
-# THIS DOCUMENTATION IS CURRENTLY OUTDATED AND USES OLD METHODS THAT WILL BECOME OBSOLETE. UPDATES SOON
-
 ## Extracting inputs from TMU/TMNF/TMUF/TM2 ghosts
 
 Inputs in these games are stored in the object of the **`CGameCtnGhost` class**. If you're working with a replay, you need to get to the ghost object first.
 
-The primary member of inputs is the `ControlEntries` array. Each element represents **a change of state**. There are two kinds of states:
-- `ControlEntry`
-  - `Name` - Name of the state
-  - `Time` - Timestamp of the state in `TimeInt32` format, see *`TimeInt32` and `TimeSingle`*
-  - `Data` - Bits to describe the value of the state
-  - `IsEnabled` - If the state is `true` or `false` (enabled/disabled, on/off)
-- `ControlEntryAnalog` - Same as `ControlEntry` with an additional `float` value
-  - `Value` - Analog value, usually during analog steering or analog gas
+The inputs can be seen inside `Inputs` collection (`ControlEntries` is now *obsolete*). Each element is an `IInput` representing **a change of state**. The new API added in 1.1.3 offers strongly-typed structs and you can differentiate them with **pattern matching** (see example below).
 
-> Inputs of analog gas are tracked precisely, but the game always represents acceleration as 0 or 1 in the physics engine.
+Here is a list of all the possible input (struct) names for these games:
+- `FakeDontInverseAxis` [`IInputState`] - Likely corresponds to the setting to invert the input directions.
+- `FakeIsRaceRunning` [`IInputState`] - Tells the point in time where the acceleration/brake becomes active.
+- `FakeFinishLine` [`IInputState`] - Tells the point in time where the brake becomes active and acceleration inactive.
+- `Accelerate` [`IInputState`] - Digital acceleration aka the Up key (true/false means on/off).
+- `AccelerateReal` [`IInputReal`] - Analog acceleration (range 0-1).
+- `Brake` [`IInputState`] - Digital brake aka the Down key (true/false means on/off).
+- `BrakeReal` [`IInputReal`] - Analog brake (range 0-1).
+- `Gas` [`IInputReal`] - Analog acceleration/brake, where 1 is full acceleration and -1 is full brake.
+- `Horn` [`IInputState`] - Horn key aka Num 0 by default.
+- `Respawn` [`IInputState`] - Respawn key aka Enter/Backspace by default.
+- `Steer` [`IInputSteer` + `IInputReal`] - Analog steering.
+- `SteerOld` [`IInputSteer`] - Old variant of `Steer`.
+- `SteerLeft` [`IInputState`] - Digital left steering aka the Left key (true/false means press/release).
+- `SteerRight` [`IInputState`] - Digital right steering aka the Right key (true/false means press/release).
 
-Here is a list of all the possible state (input) names:
-- `_FakeDontInverseAxis` [`ControlEntry`] - Likely corresponds to the setting to invert the input directions.
-- `_FakeIsRaceRunning` [`ControlEntry`] - Tells the point in time where the acceleration/brake becomes active.
-- `_FakeFinishLine` [`ControlEntry`] - Tells the point in time where the brake becomes active and acceleration inactive.
-- `Accelerate` [`ControlEntry`] - Digital acceleration aka the Up key (true/false means on/off).
-- `AccelerateReal` [`ControlEntryAnalog`] - Analog acceleration (range 0-1).
-- `Brake` [`ControlEntry`] - Digital brake aka the Down key (true/false means on/off).
-- `BrakeReal` [`ControlEntryAnalog`] - Analog brake (range 0-1).
-- `Gas` [`ControlEntryAnalog`] - Analog acceleration/brake, where 1 is full acceleration and -1 is full brake.
-- `Horn` [`ControlEntry`] - Horn key aka Num 0 by default.
-- `Respawn` [`ControlEntry`] - Respawn key aka Enter/Backspace by default.
-- `Steer` [`ControlEntryAnalog`] - Analog steering.
-- `Steer (analog)` [`ControlEntryAnalog`] - Old name for `Steer`.
-- `SteerLeft` [`ControlEntry`] - Digital left steering aka the Left key (true/false means press/release).
-- `SteerRight` [`ControlEntry`] - Digital right steering aka the Right key (true/false means press/release).
-- `Steer left` [`ControlEntry`] - Old name for `SteerLeft`.
-- `Steer right` [`ControlEntry`] - Old name for `SteerRight`.
+> You may know different names of these states, but the ones above are derived from the official names. Personal choice was minified.
 
-> You may know different names of these states, but the ones above are the official names. There's no personal choice involved.
+> Inputs of analog gas is tracked precisely, but the game always represents acceleration as either 0 (off) or 1 (on) in the physics engine.
 
-This is the rough approach to go about reading them:
+There are two types of steers - `Steer` and `SteerOld`. They are wrapped under `IInputSteer` (which also wraps TM2020 input steer) so **it is recommended to use `IInputSteer` for steer filtering.**
+
+This is the rough approach to go about reading inputs:
 
 ```cs
 var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
-// Taking just the first ghost makes thing cleaner
+// Taking just the first ghost makes thing cleanerfor this example
 var ghost = replay.GetGhosts().FirstOrDefault();
 
 if (ghost is null)
@@ -52,29 +43,46 @@ if (ghost is null)
     throw new Exception("No ghost found.");
 }
 
-if (ghost.ControlEntries is not null)
+if (ghost.Inputs is not null)
 {
     // Loop through all inputs
-    foreach (ControlEntry input in ghost.ControlEntries)
+    foreach (IInput input in ghost.Inputs)
     {
-        // Input can be analog or digital
-        if (input is ControlEntryAnalog analogInput)
-        {
-            // Using IsEnabled won't make a whole lot of sense in this case
-            Console.WriteLine($"{input.Time} {input.Name} {analogInput.Value}");
-        }
-        else
-        {
-            // Typical on/off state
-            Console.WriteLine($"{input.Time} {input.Name} {input.IsEnabled}");
-        }
+		// Do something with specific inputs
+
+		// Pattern matching via switch
+		switch (input)
+		{
+			case Accelerate accel:
+				var pressed = accel.Pressed;
+				break;
+			case IInputSteer steer:
+				var pureSteer = steer.Value; // represents -65536 to 65536 steer range
+				var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
+				break;
+		}
+
+		// Pattern matching via if statement
+		if (input is Respawn respawn)
+		{
+			// special Respawn logic
+		}
+
+		// Advanced pattern matching
+		if (input is IInputSteer { Value < 10000 } steerUnder10000)
+		{
+			// something
+		}
+        
+		// Print out the input string representation
+		Console.WriteLine(input.ToString());
     }
 }
 ```
 
 > The inputs are pretty much always ordered by timestamp, but it's something to not completely rely on. In older games, this may be much less often the case.
 
-You can filter these inputs as much as you wish by simple conditions in the `foreach` or with LINQ.
+You can also filter inputs with handy LINQ methods like `OfType<T>()`.
 
 The ghost also has a member called `EventDuration` which tells the length of the captured period of input events. It is presented in `TimeInt32` format.
 
@@ -82,23 +90,20 @@ The ghost also has a member called `EventDuration` which tells the length of the
 
 Inputs in these games are stored in the object of the **`CGameCtnReplayRecord` class**.
 
-Getting the inputs from these kinds of replays is almost exactly the same as in TMU/TMUF/TM2, except you don't access the `CGameCtnGhost.ControlEntries`, but **the `CGameCtnReplayRecord.ControlEntries`**.
+Getting the inputs from these kinds of replays is almost exactly the same as in TMU/TMUF/TM2, except you don't access the `CGameCtnGhost.Inputs`, but **the `CGameCtnReplayRecord.Inputs`**.
 
 ```cs
 var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
-if (replay.ControlEntries is not null)
+if (replay.Inputs is not null)
 {
-    foreach (ControlEntry input in replay.ControlEntries)
+	// Loop through all inputs
+    foreach (IInput input in replay.Inputs)
     {
-        if (input is ControlEntryAnalog analogInput)
-        {
-            Console.WriteLine($"{input.Time} {input.Name} {analogInput.Value}");
-        }
-        else
-        {
-            Console.WriteLine($"{input.Time} {input.Name} {input.IsEnabled}");
-        }
+		// For filtering options, see code example above
+
+        // Print out the input string representation
+		Console.WriteLine(input.ToString());
     }
 }
 ```
@@ -117,7 +122,103 @@ The focused property is the `CGameCtnGhost.PlayerInputs` (class `PlayerInputData
 
 The storage of data is tick-based. The number of counted ticks can be seen with the `Ticks` property, which is used to determine the correct length of data, as the data is stored via bits, not bytes.
 
-The GBX.NET API introduces the `InputChanges` list which behaves similarly to the `ControlEntry` class, but the possible state changes are all merged into a single `IInputChange` interface (in case of TM2020, `TrackmaniaInputChange` struct).
+It is worth noting that Trackmania 2020 also **has a player type called `CharacterPilot`** which has its own dedicated inputs, which on the other hand vehicle doesn't use.
+
+### `Inputs` approach
+
+You can read the inputs with the `Inputs` property.
+
+Here is a list of all the currently recognized input (struct) names:
+
+- `SteerTM2020` [`IInputSteer`] - Steer represented from -127 to 127. **[Vehicle only]**
+- `Accelerate` [`IInputState`] - **[Vehicle only]**
+- `Brake` [`IInputState`] - **[Vehicle only]**
+- `Strafe` [`IInput`] - `None`, `Left`, or `Right` **[CharacterPilot only]**
+- `Walk` [`IInput`] - `None`, `Forward`, or `Backward` **[CharacterPilot only]**
+- `Vertical` [`IInput`] - Unknown (values: 0, 1, 3) **[CharacterPilot only]**
+- `Horizontal` [`IInput`] - Unknown (values: 0, 1, 3) **[CharacterPilot only]**
+- `MouseAccu` [`IInput`] - Some form of mouse position presented in subpixels.
+- `Horn` [`IInputState`] - Horn key aka Num 0 by default. **[Vehicle only]**
+- `GunTrigger` [`IInputState`] - **[CharacterPilot only]**
+- `Action` [`IInputState`] - **[CharacterPilot only]**
+- `Camera2` [`IInputState`] - **[CharacterPilot only?]**
+- `Jump` [`IInputState`] - **[CharacterPilot only?]**
+- `FreeLook` [`IInputState`] - **[CharacterPilot only?]**
+- `ActionSlot` [`IInputState`] - 0 to 9 where with the latest version with action keys:
+  - 1 -> 2
+  - 2 -> 4
+  - 3 -> 6
+  - 4 -> 8
+  - 5 -> 0
+- `RespawnTM2020` [`IInput`] - Does not include key release event, one-way press.
+- `SecondaryRespawn` [`IInput`] - Does not include key release event, one-way press.
+
+Example:
+
+```cs
+var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+
+// Taking just the first ghost makes thing cleaner
+var ghost = replay.GetGhosts().FirstOrDefault();
+
+if (ghost is null)
+{
+    throw new Exception("No ghost found.");
+}
+
+// There could be multiple sets of inputs, but I haven't seen more than one just yet
+var playerInputs = ghost.PlayerInputs.FirstOrDefault();
+
+if (playerInputs is null)
+{
+    throw new Exception("No player inputs found.");
+}
+
+var startOffset = playerInputs.StartOffset ?? TimeInt32.Zero;
+
+var tempGas = default(bool?);
+var tempBrake = default(bool?);
+var tempHorn = default(bool?);
+
+foreach (IInput input in playerInputs.Inputs)
+{
+	// Do something with specific inputs
+
+	// NOTE: StartOffset is not currently included in IInput structs and needs to be adjusted
+    var timestamp = input.Timestamp + startOffset;
+
+	// Pattern matching via switch
+	switch (input)
+	{
+		case Accelerate accel:
+			var pressed = accel.Pressed;
+			break;
+		case IInputSteer steer:
+			var pureSteer = steer.Value; // represents -65536 to 65536 steer range
+			var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
+			break;
+	}
+
+	// Pattern matching via if statement
+	if (input is RespawnTM2020 respawn)
+	{
+		// special Respawn logic
+	}
+
+	// Advanced pattern matching
+	if (input is IInputSteer { Value < 10 } steerUnder10)
+	{
+		// something
+	}
+	
+	// Print out the input string representation, using a timestamp relative to 0
+	Console.WriteLine(input.ToString());
+}
+```
+
+### `InputChanges` approach
+
+The GBX.NET API also includes the `InputChanges` list which behaves similarly, but the possible state changes are all merged into a single `IInputChange` interface (in case of TM2020, `TrackmaniaInputChange` struct). This class is kept until all input types are recognized. After that, it will become obsolete and you should use `Inputs` property in production.
 
 An input change includes `Tick` as integer and `Timestamp` in `TimeInt32` format. 
 
@@ -127,8 +228,8 @@ An input change can include the change of any of these (the property won't be nu
 - `Brake` - The brake button/key was pressed (true) or released (false)
 - `Respawn` - The respawn button/key was pressed **at that moment**
 - `Horn` - The horn button/key was pressed (true) or released (false)
-- `MouseAccuX` - Some form of mouse position on the X axis (`ushort`)
-- `MouseAccuY` - Some form of mouse position on the Y axis (`ushort`)
+- `MouseAccuX` - (`ushort`)
+- `MouseAccuY` - (`ushort`)
 - `ActionSlot1` - Removed Action key
 - `ActionSlot2` - New **Action key 1**
 - `ActionSlot3` - Removed Action key
@@ -222,11 +323,41 @@ foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.Playe
 }
 ```
 
-> It is also possible to read ghost inputs from ghost visual samples in some way, however, the precision is decreased from 100 ticks to 20 ticks.
+### Additional notes
+
+It is also possible to read ghost inputs from ghost visual samples in some way, however, the precision is decreased from 100 ticks to 20 ticks.
 
 ## Extracting inputs from Shootmania
 
 Shootmania follows a (roughly?) similar data structure to TM2020, but most importantly, the GBX.NET API is similar. The current latest version is `_2017_09_12`.
+
+### `Inputs` approach
+
+You can read the inputs with the `Inputs` property.
+
+[See above how you can handle them as an example.](#extracting-inputs-from-tm2020-replays) One difference is that `StartOffset` is not utilized in Shootmania.
+
+Here is a list of all the currently recognized input (struct) names:
+
+- `Strafe` [`IInput`] - `None`, `Left`, or `Right`
+- `Walk` [`IInput`] - `None`, `Forward`, or `Backward`
+- `Vertical` [`IInput`] - Unknown (values: 0, 1, 3)
+- `MouseAccu` [`IInput`] - Some form of mouse position presented in subpixels.
+- `GunTrigger` [`IInputState`]
+- `Action` [`IInputState`]
+- `FreeLook` [`IInputState`]
+- `Fly` [`IInputState`] - The F key in map editor.
+- `Camera2` [`IInputState`] - The only tracked camera key recognized at the moment.
+- `Jump` [`IInputState`]
+- `ActionSlot` [`IInputState`] - 0 to 4 possible slots.
+- `Menu` [`IInputState`] - Esc key.
+- `Horn` [`IInputState`]
+- `Respawn` [`IInputState`] - Backspace key.
+- `GiveUp` [`IInputState`] - Delete key.
+
+> Input called 'Horizontal' is not included.
+
+### `InputChanges` approach
 
 The struct to distinguish Shootmania changes is called `ShootmaniaInputChange`.
 
