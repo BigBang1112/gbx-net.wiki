@@ -185,6 +185,7 @@ foreach (IInput input in playerInputs.Inputs)
     // Do something with specific inputs
 
     // NOTE: StartOffset is not currently included in IInput structs and needs to be adjusted
+    // This is no longer needed since 1.2.0
     var timestamp = input.Timestamp + startOffset;
 
     // Pattern matching via switch
