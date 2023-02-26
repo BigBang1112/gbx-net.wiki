@@ -58,7 +58,7 @@ if (ghost.Inputs is not null)
                 break;
             case IInputSteer steer:
                 var pureSteer = steer.Value; // represents -65536 to 65536 steer range
-                var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
+                var normalizedSteer = steer.GetValue(); // represents -1 to 1 steer range
                 break;
         }
 
@@ -196,7 +196,7 @@ foreach (IInput input in playerInputs.Inputs)
             break;
         case IInputSteer steer:
             var pureSteer = steer.Value; // represents -65536 to 65536 steer range
-            var normalizedSteer = steer.GetValue() // represents -1 to 1 steer range
+            var normalizedSteer = steer.GetValue(); // represents -1 to 1 steer range
             break;
     }
 
