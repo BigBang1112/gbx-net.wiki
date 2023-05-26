@@ -15,3 +15,17 @@ TODO
 - `CGameCtnGhost` property `LightTrailColor` type `Vec3?` has been changed to `Vec3`
 
 TODO
+
+# 1.2.0
+
+- `CGameCtnGhost.PlayerInputData` property `Inputs` now implicitly applies `StartOffset` to individual `Time`s of `IInput`
+- `CGameGhost.Data`
+  - Constructor requires two parameters, `byte[] ghostData` and `bool isOldData`
+  - All `Read` methods have been privated
+- `CGameItemModel.Cameras` - changed from `CMwNod?[]?` to `ExternalNode<CMwNod>[]?`
+- `CGameObjectPhyModel` - changed a bunch of nullable properties to their not-nullable variant
+- `CPlugEntRecordData` - replaced `Samples` with more exact solution, now there are multiple sample buffers inside `EntList` instead
+- `CPlugShaderApply` - changed from `CPlugBitmapAddress?[]?` to `ExternalNode<CPlugBitmapAddress>[]?`
+- `GameBoxHeader` is no longer immutable
+- Removed `GBX.NET.Sample`
+- Older class names have been replaced with newer class names, usually `CSceneVehicle...` to `CPlug`
