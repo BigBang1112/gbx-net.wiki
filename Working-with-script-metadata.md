@@ -7,7 +7,7 @@ TimeLimit = 60000;
 
 > You cannot set the value inline due to the ManiaScript language limitation.
 
-### **This tutorial applies to the upcoming GBX.NET 1.1.0+!**
+### **This tutorial applies to GBX.NET 1.1.0+!**
 
 The older metadata API is not supported, however, the migration process is explained at the bottom.
 
