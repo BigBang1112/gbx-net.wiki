@@ -1,21 +1,3 @@
-# 1.1.0
-
-TODO
-
-# 1.1.1
-
-- `CGameCtnGhost.PlayerInputData`:
-  - `InputChange` class has been changed to `TrackmaniaInputChange`
-  - `TrackmaniaInputChange` property `IsRespawn` was changed to `Respawn`
-- `CGameCtnCollector` property `Author` was changed to `Ident` (to apply namings considered from asserts in the code)
-- `CGameCtnGhost.Data` property `NodeID` was changed to `SavedMobilClassId`
-
-# 1.1.2
-
-- `CGameCtnGhost` property `LightTrailColor` type `Vec3?` has been changed to `Vec3`
-
-TODO
-
 # 1.2.0
 
 - `CGameCtnGhost.PlayerInputData` property `Inputs` now implicitly applies `StartOffset` to individual `Time`s of `IInput`
@@ -29,3 +11,21 @@ TODO
 - `GameBoxHeader` is no longer immutable
 - Removed `GBX.NET.Sample`
 - Older class names have been replaced with newer class names, usually `CSceneVehicle...` to `CPlug`
+
+# 1.1.2
+
+- `CGameCtnGhost` property `LightTrailColor` type `Vec3?` has been changed to `Vec3`
+
+TODO
+
+# 1.1.1
+
+- `CGameCtnGhost.PlayerInputData`:
+  - `InputChange` class has been changed to `TrackmaniaInputChange`
+  - `TrackmaniaInputChange` property `IsRespawn` was changed to `Respawn`
+- `CGameCtnCollector` property `Author` was changed to `Ident` (to apply namings considered from asserts in the code)
+- `CGameCtnGhost.Data` property `NodeID` was changed to `SavedMobilClassId`
+
+# 1.1.0
+
+TODO
