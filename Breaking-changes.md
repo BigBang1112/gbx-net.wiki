@@ -12,6 +12,7 @@
 - Removed `GBX.NET.Sample`
 - Older class names have been replaced with newer class names, usually `CSceneVehicle...` to `CPlug`
 - `GameBoxWriter.WriteBigInt` has changed signature
+- `CPlugSolid2Model.MaterialUserInsts` renamed to `MaterialInsts` (as it's the exact name)
 
 # 1.1.2
 
