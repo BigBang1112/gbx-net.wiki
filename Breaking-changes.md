@@ -1,4 +1,4 @@
-In case you're interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
+In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
