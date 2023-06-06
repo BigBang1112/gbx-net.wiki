@@ -1,3 +1,7 @@
+In case you're interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
+
+[![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
+
 # 1.2.0
 
 - `CGameCtnGhost.PlayerInputData` property `Inputs` now implicitly applies `StartOffset` to individual `Time`s of `IInput`
@@ -26,8 +30,7 @@
 # 1.1.2
 
 - `CGameCtnGhost` property `LightTrailColor` type `Vec3?` has been changed to `Vec3`
-
-TODO
+- Made `Node.WriteAsync` internal (which should not have been public)
 
 # 1.1.1
 
