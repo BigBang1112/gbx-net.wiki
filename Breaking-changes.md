@@ -11,6 +11,7 @@
 - `GameBoxHeader` is no longer immutable
 - Removed `GBX.NET.Sample`
 - Older class names have been replaced with newer class names, usually `CSceneVehicle...` to `CPlug`
+- `GameBoxWriter.WriteBigInt` has changed signature
 
 # 1.1.2
 
