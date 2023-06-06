@@ -14,6 +14,15 @@
 - `GameBoxWriter.WriteBigInt` has changed signature
 - `CPlugSolid2Model.MaterialUserInsts` renamed to `MaterialInsts` (as it's the exact name)
 
+# 1.1.3
+
+- Changed a lot of `CGameCtnReplayRecord` arrays to `IReadOnlyCollection` (I regret this change as you cannot index anymore, which I didn't know before)
+  - `ControlEntries`
+  - `Extras`
+  - `Ghosts`
+  - `InterfaceScriptInfos`
+  - `SceneryVortexKeys`
+
 # 1.1.2
 
 - `CGameCtnGhost` property `LightTrailColor` type `Vec3?` has been changed to `Vec3`
