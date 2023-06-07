@@ -4,6 +4,9 @@ In case your interested version isn't documented enough, you can try using the [
 
 # 1.2.1
 
+- Using GBX.NET reflection on Blazor WebAssembly can break. Consider [turning off trimming of GBX.NET in this case](https://github.com/BigBang1112/gbx-net#trimming).
+- Projects that use trimming already and used GBX.NET reflection need to explicitly mark the GBX.NET reference with `<IsTrimmable>false</IsTrimmable>`
+
 TODO
 
 # 1.2.0
