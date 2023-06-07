@@ -2,6 +2,10 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 1.2.1
+
+TODO
+
 # 1.2.0
 
 - `CGameCtnGhost.PlayerInputData` property `Inputs` now implicitly applies `StartOffset` to individual `Time`s of `IInput`
