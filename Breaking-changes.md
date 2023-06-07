@@ -4,7 +4,7 @@ In case your interested version isn't documented enough, you can try using the [
 
 # 1.2.1
 
-- Using GBX.NET reflection on Blazor WebAssembly projects or projects with enabled trimming can break. Consider [turning off trimming of GBX.NET in this case](https://github.com/BigBang1112/gbx-net#trimming).
+- Using GBX.NET reflection [on Blazor WebAssembly projects](https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/configure-trimmer?view=aspnetcore-7.0) or projects with enabled trimming can break. Consider [turning off trimming of GBX.NET in this case](https://github.com/BigBang1112/gbx-net#trimming).
 
 TODO
 
