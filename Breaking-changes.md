@@ -2,6 +2,10 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 1.2.2
+
+No breaking changes.
+
 # 1.2.1
 
 - Using GBX.NET reflection [on Blazor WebAssembly projects](https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/configure-trimmer?view=aspnetcore-7.0) or projects with enabled trimming can break. Consider [turning off trimming of GBX.NET in this case](https://github.com/BigBang1112/gbx-net#trimming).
