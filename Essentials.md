@@ -30,7 +30,7 @@ Header parse methods (`GameBox.Parse...Header()`) return the same kind of object
 
 Implicit parse is represented by the **non-generic** `GameBox.Parse...()` methods. At compile-time, the type of the Gbx is unknown and needs to be checked with pattern matching.
 
-Type is determined from the class ID, then instantiated using reflection.
+Type is determined from the class ID, then instantiated using reflection (versions below 1.1) or via source-generated switch statement (versions +1.1).
 
 ```cs
 // Returns GameBox - possible to cast or pattern match with generic GameBox<T>
