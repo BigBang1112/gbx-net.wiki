@@ -45,7 +45,7 @@ graph TD
 - **Shared**
   - Shared logic between **Component** and **Server**
   - DTO models
-- **Photino** - Desktop implementation of **Component**
+- **[Photino](https://www.tryphotino.io/)** - Desktop implementation of **Component**
   - Photino.NET app
   - Direct Gbx file opening
   - UserData directory analysis
