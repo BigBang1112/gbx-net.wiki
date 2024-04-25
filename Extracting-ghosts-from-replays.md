@@ -1,3 +1,5 @@
+# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
+
 Replay (internally called `CGameCtnReplayRecord`) is container of map + ghosts **or** MediaTracker clip, with additional parameters. Ghost (internally called `CGameCtnGhost`) or clip (internally called `CGameCtnMediaClip`) alone doesn't know where to render itself, so the replay object packs the map object with it to use for displaying and rendering.
 
 The goal is to extract all ghosts to a set of `.Ghost.Gbx` files, which means to `Save()` all of the ghost objects.
