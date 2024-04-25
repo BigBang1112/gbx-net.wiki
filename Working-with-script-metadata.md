@@ -43,7 +43,7 @@ You cannot store `null` into traits.
 You can declare traits by adding new elements to the `Traits` dictionary, but there are `Declare` methods to majorly simplify this:
 
 ```cs
-var map = GameBox.ParseNode<CGameCtnChallenge>("MyMap.Map.Gbx");
+var map = Gbx.ParseNode<CGameCtnChallenge>("MyMap.Map.Gbx");
 var metadata = map.ScriptMetadata;
 
 metadata.Declare("IsValid", true); // bool
@@ -88,12 +88,12 @@ var originalLogin = metadata.GetText("OriginalLogin"); // string
 The `TryGetX(string name)` method returns the value of `name` with type `X` through the `out` parameter. If it's available, `true` is returned, otherwise `false`.
 
 ```cs
-if (TryGetVec2("ScreenPos", out Vec2 value))
+if (metadata.TryGetVec2("ScreenPos", out Vec2 value))
 {
     Console.WriteLine(value);
 }
 
-if (TryGetVec2("WorldPos", out Vec3 value))
+if (metadata.TryGetVec2("WorldPos", out Vec3 value))
 {
     Console.WriteLine(value);
 }
