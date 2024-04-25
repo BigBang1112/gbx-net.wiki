@@ -1,3 +1,5 @@
+# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
+
 Gbx is a serialized object in the GameBox engine. This object can be either shared around or is loaded from internal game files and used by the game. The library tries to follow the object orientation like in the actual engine.
 
 > User-generated Gbx files are always compressed, while internal Gbx files can be uncompressed. All compression-related job is handled by the library (after you reference `GBX.NET.LZO` in the project).
