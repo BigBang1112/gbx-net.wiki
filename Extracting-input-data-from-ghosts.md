@@ -1,3 +1,5 @@
+# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
+
 Replay and ghost contain validation data that is used to, obviously, validate the run - to automatically check if the physics engine hasn't been modified before or during the run.
 
 This automatic validation method does not work for slow motion, so in these cases, you would rather wanna see the inputs visually to see if they are humanly doable. Or, you just want to know how people drive certain tracks or utilize the input list in different ways.
