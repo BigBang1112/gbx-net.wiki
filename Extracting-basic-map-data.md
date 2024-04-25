@@ -1,3 +1,5 @@
+# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
+
 Getting some of the basic information about a certain map is probably the easiest thing you can do with GBX.NET. But I will also dedicate this tutorial to explain where it's good to use header parse over full parse methods.
 
 In this tutorial, we will try to extract:
