@@ -2,6 +2,22 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 1.2.6
+
+`Int4.Zero` returns `Int4` now.
+
+# 1.2.5
+
+Removed `Version` from `CGameItemModel` `0x009`.
+
+# 1.2.4
+
+In `CGameCtnChallenge`, changing `MapUid` or `HashedPassword` tweaks with `CRC32` now, which could be unexpected.
+
+# 1.2.3
+
+No breaking changes.
+
 # 1.2.2
 
 No breaking changes.
