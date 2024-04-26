@@ -2,6 +2,10 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 2.0.0
+
+A LOT. For any problem not mentioned here, don't hesitate to hit me up on Discord.
+
 # 1.2.6
 
 `Int4.Zero` returns `Int4` now.
