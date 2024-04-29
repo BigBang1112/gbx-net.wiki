@@ -50,7 +50,7 @@ Main node is the initial response of the `/gbx` command. It shows primary inform
 #### Interaction
 
 - **Select menu**
-  - Selecting a property spawns the **Property** response
+  - Selecting a property spawns the **[Property](#property)** response
 - **Export** (primary)
   - Responds with an always-ephemeral attachment of the Gbx stored in the database (with all applied modifications)
 - **Up, Down, Left, and Right** arrows
@@ -58,7 +58,7 @@ Main node is the initial response of the `/gbx` command. It shows primary inform
   - [Protected mode](#protected-mode)
 - **Gbx properties**
   - View Gbx-specific parameters like header sizes, compression types, etc.
-  - [Protected mode](#protected-mode)
+  - [Protected mode](#protected-mode) to **[Gbx Properties](#gbx-properties)** response
 - **Mobile mode**
   - Render features in a tidier form on a mobile device
   - [Protected mode](#protected-mode)
@@ -97,12 +97,12 @@ Interaction can be different on different property types.
   - Can be disabled on Premium properties for non-supporter users
   - [Owner mode](#owner-mode)
 - **Remove** (danger)
-  - Spawns the **Remove Item** response
+  - Spawns the **[Remove Item](#remove-item)** response
   - Available only for `ICollection` property types
   - Can be disabled on Premium properties for non-supporter users
   - [Owner mode](#owner-mode)
 - **Export** (primary)
-  - Spawns the **Node Export** response on all `CMwNod` types
+  - Spawns the **[Node Export](#node-export)** response on all `CMwNod` types
   - Other types have unknown export forms for now
   - Limited to 3 executions per hour for all users and 100 executions per hour for supporters
   
@@ -115,7 +115,11 @@ TODO
 
 Property is an always-ephemeral response that allows to specify node export parameters.
 
-### Interaction
+#### Interaction
 
 - Confirm (success)
   - Responds with an always-ephemeral Gbx file attachment of the serialized node
+
+### Gbx Properties
+
+Gbx Properties is a response that shows Gbx-specific parameters like header sizes, compression types, etc.
