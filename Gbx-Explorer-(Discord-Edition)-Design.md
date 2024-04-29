@@ -1,3 +1,5 @@
+**Gbx Explorer (Discord Edition)** is a logical part of the general purpose **GBX.NET Discord bot** that is focused on general Gbx file exploration.
+
 ## /gbx
 
 Imports a Gbx file to work with.
