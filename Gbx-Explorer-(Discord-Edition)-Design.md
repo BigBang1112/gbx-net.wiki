@@ -4,9 +4,17 @@
 
 Imports a Gbx file to work with.
 
+### Rate limits
+
+This command is limited to 3 executions per hour for all users and 100 executions per hour for supporters.
+
 ### State
 
 Gbx state is stored as serialized bytes in an encrypted-at-rest database due to resilient reasons. On each modification, the Gbx is automatically serialized and stored in the database.
+
+### Undo
+
+Undo should be supported and steps should stored in the database.
 
 ### Protected mode
 
@@ -28,23 +36,64 @@ Table is a form of content to display node properties. It has 2 columns.
 
 Main node is the initial response of the `/gbx` command. It shows primary information about the imported Gbx.
 
-- Embed
+#### Embed
+
+- Title
+  - Gbx file name
+- Description
   - Mono-spaced table with property name and values
-- Interaction
-  - **Select menu**
-    - Selecting a property spawns the **Property** response
-  - **Export**
-    - Responds with an always-ephemeral attachment of the Gbx stored in the database (with all applied modifications)
-  - **Up, Down, Left, and Right** arrows
-    - Adjust the table visibility
-    - [Protected mode](#protected-mode)
-  - **Gbx properties**
-    - View Gbx-specific parameters like header sizes, compression types, etc.
-    - [Protected mode](#protected-mode)
-  - **Mobile mode**
-    - Render features in a tidier form on a mobile device
-    - [Protected mode](#protected-mode)
+
+#### Interaction
+
+- **Select menu**
+  - Selecting a property spawns the **Property** response
+- **Export** (primary)
+  - Responds with an always-ephemeral attachment of the Gbx stored in the database (with all applied modifications)
+- **Up, Down, Left, and Right** arrows
+  - Adjust the table visibility
+  - [Protected mode](#protected-mode)
+- **Gbx properties**
+  - View Gbx-specific parameters like header sizes, compression types, etc.
+  - [Protected mode](#protected-mode)
+- **Mobile mode**
+  - Render features in a tidier form on a mobile device
+  - [Protected mode](#protected-mode)
+- **Discard** (danger)
+  - Delete the message and Gbx from memory and database entirely
 
 ### Property
 
 Property is an always-ephemeral response that shows in-depth information about the selected node property.
+
+#### Embed
+
+- Title
+  - Name of the property
+- Fields
+  - Type
+  - Value
+  - Premium (configurable)
+
+#### Interaction
+
+Interaction can be different on different property types.
+
+- **Set**
+  - Spawns a modal to change the value
+  - Expected values are different based on the type
+  - Some types can be too complex to set directly, so this can be disabled in these scenarios
+  - Can be disabled on Premium properties for non-supporter users
+- **Add**
+  - Spawns a modal to add an item to a collection
+  - Available only for `ICollection` property types
+  - Expected values are different based on the type
+  - Some types can be too complex to set directly, so this can be disabled in these scenarios
+  - Can be disabled on Premium properties for non-supporter users
+- **Remove**
+  - Spawns the **Remove Item** response
+  - Available only for `ICollection` property types
+  - Can be disabled on Premium properties for non-supporter users
+
+### Remove Item
+
+TODO
