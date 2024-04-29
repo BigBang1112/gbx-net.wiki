@@ -18,8 +18,12 @@ This command is limited to 3 executions per hour for all users and 100 execution
 
 ### Protected mode
 
-- If executed by the command's user, the message is modified
-- If executed by other users, an ephemeral response is spawned
+- If executed by the command's user, the message is modified.
+- If executed by other users, an ephemeral response is spawned.
+
+### Owner mode
+
+Execution only allowed by command's user or server moderator.
 
 ### Table
 
@@ -60,6 +64,7 @@ Main node is the initial response of the `/gbx` command. It shows primary inform
   - [Protected mode](#protected-mode)
 - **Discard** (danger)
   - Delete the message and Gbx from memory and database entirely
+  - [Owner mode](#owner-mode)
 
 ### Property
 
@@ -78,22 +83,39 @@ Property is an always-ephemeral response that shows in-depth information about t
 
 Interaction can be different on different property types.
 
-- **Set**
+- **Set** (primary)
   - Spawns a modal to change the value
   - Expected values are different based on the type
   - Some types can be too complex to set directly, so this can be disabled in these scenarios
   - Can be disabled on Premium properties for non-supporter users
-- **Add**
+  - [Owner mode](#owner-mode)
+- **Add** (primary)
   - Spawns a modal to add an item to a collection
   - Available only for `ICollection` property types
   - Expected values are different based on the type
   - Some types can be too complex to set directly, so this can be disabled in these scenarios
   - Can be disabled on Premium properties for non-supporter users
-- **Remove**
+  - [Owner mode](#owner-mode)
+- **Remove** (danger)
   - Spawns the **Remove Item** response
   - Available only for `ICollection` property types
   - Can be disabled on Premium properties for non-supporter users
+  - [Owner mode](#owner-mode)
+- **Export** (primary)
+  - Spawns the **Node Export** response on all `CMwNod` types
+  - Other types have unknown export forms for now
+  - Limited to 3 executions per hour for all users and 100 executions per hour for supporters
+  
 
 ### Remove Item
 
 TODO
+
+### Node Export
+
+Property is an always-ephemeral response that allows to specify node export parameters.
+
+### Interaction
+
+- Confirm (success)
+  - Responds with an always-ephemeral Gbx file attachment of the serialized node
