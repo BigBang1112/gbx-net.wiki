@@ -6,7 +6,7 @@ Imports a Gbx file to work with.
 
 ### State
 
-Gbx state is stored as serialized bytes in an encrypted database due to resilient reasons. On each modification, the Gbx is automatically serialized and stored in the database.
+Gbx state is stored as serialized bytes in an encrypted-at-rest database due to resilient reasons. On each modification, the Gbx is automatically serialized and stored in the database.
 
 ### Protected mode
 
