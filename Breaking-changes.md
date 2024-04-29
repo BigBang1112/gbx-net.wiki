@@ -5,7 +5,8 @@ In case your interested version isn't documented enough, you can try using the [
 # 2.0.1
 
 `CGameBlockItem` has changed
-  - `Dictionary<int, CPlugCrystal>` is now `IList<CGameBlockItem.Mobil>`, where `Mobil` has `int Id` and `CPlugCrystal Crystal` now.
+  - `Dictionary<int, CPlugCrystal>` is now `IList<CGameBlockItem.Mobil>`
+  - `Mobil` has `int Id` and `CPlugCrystal Crystal`
 
 # 2.0.0
 
