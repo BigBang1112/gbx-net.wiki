@@ -1,5 +1,13 @@
 **Gbx Explorer (Discord Edition)** is a logical part of the general purpose **GBX.NET Discord bot**. It is focused on general Gbx file exploration.
 
+## State
+
+Gbx state is stored as serialized bytes in an encrypted-at-rest database due to resilient reasons. On each modification, the Gbx is automatically serialized and stored in the database.
+
+## Undo
+
+Undo should be supported and steps should stored in the database.
+
 ## /gbx
 
 Imports a Gbx file to work with.
@@ -7,14 +15,6 @@ Imports a Gbx file to work with.
 ### Rate limits
 
 This command is limited to 3 executions per hour for all users and 100 executions per hour for supporters.
-
-### State
-
-Gbx state is stored as serialized bytes in an encrypted-at-rest database due to resilient reasons. On each modification, the Gbx is automatically serialized and stored in the database.
-
-### Undo
-
-Undo should be supported and steps should stored in the database.
 
 ### Protected mode
 
