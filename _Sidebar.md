@@ -1,4 +1,4 @@
-![GBX.NET](https://github.com/BigBang1112/gbx-net/raw/master/logo_shadow.png)
+![GBX.NET](https://github.com/BigBang1112/gbx-net/raw/master/logo_outline.png)
 - **[Home](Home)**
 - **[Essentials](Essentials)**
 - **[Breaking changes](Breaking-changes)**
