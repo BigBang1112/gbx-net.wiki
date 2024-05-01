@@ -125,3 +125,7 @@ Property is an always-ephemeral response that allows to specify node export para
 ### Gbx Properties
 
 Gbx Properties is a response that shows Gbx-specific parameters like header sizes, compression types, etc.
+
+### Unavailable
+
+Unavailable is a response when the Gbx GUID is either no longer available in database or the user does not have access to it.
