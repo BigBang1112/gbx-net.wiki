@@ -36,6 +36,8 @@ Table is a form of content to display node properties. It has 2 columns.
   - Shows the value formatted to certain forms (to be specified)
   - Max length is `24` (`14` in *Mobile mode*)
 
+Columns are wide only as much as necessary while being within the limits.
+
 ### Main node
 
 Main node is the initial response of the `/gbx` command. It shows primary information about the imported Gbx.
