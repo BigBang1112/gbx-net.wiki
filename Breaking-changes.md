@@ -2,6 +2,13 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 2.0.2
+
+- Added more ways to construct `Ident`
+  - `("", new(26), "")` for example does not work that well anymore.
+  - For indexed collection, just do `("", 26, "")`, or for named one, go with `("", "", "")`
+- Renamed `ClassManager.GetClassId` to `GetId`
+
 # 2.0.1
 
 `CGameBlockItem` has changed
