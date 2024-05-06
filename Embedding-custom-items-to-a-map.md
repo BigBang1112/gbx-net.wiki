@@ -37,11 +37,12 @@ Use this if your item is supposed to be in the `Items/MyFolder` called `MyItem.I
 map.PlaceAnchoredObject(new("MyFolder\\MyItem.Item.Gbx", 26, "my_login"), absolutePosition: (32, 24, 16), pitchYawRoll: (0, 1, 2));
 ```
 
-The item reference (path) should match the folders where the item is supposed to be, *excluding* the "root" `Items`.
+The item reference (path) should match the folders where the item file is supposed to be, *excluding* the "root" `Items`.
 
 - **Backslash is important here.** GBX.NET won't do any corrections for you in case you provide the forwardslash.
 - You **don't** include the `Items` folder name at the beginning.
-- To simplify repetitive backslashes, you can use `@"MyFolder\MyItem.Item.Gbx"`.
+- Adding the `.Item.Gbx` extension is also important.
+- To simplify repetitive backslashes, you can do `@"MyFolder\MyItem.Item.Gbx"`.
 
 > [!NOTE]
 > This page will not cover details about the item ID/reference problems. Here, the collection `26` means a typical TM2020 item.
@@ -53,8 +54,14 @@ The simplest way to place a custom block is to use `PlaceBlock` with the `string
 Use this if your block is supposed to be in the `Blocks/MyFolder` called `MyBlock.Block.Gbx`:
 
 ```cs
-var block = map.PlaceBlock("MyFolder\\MyBlock.Block.Gbx_CustomBlock", coord: (5, 6, 7), Direction.West);
-block.Author = "my_login";
+map.PlaceBlock("MyFolder\\MyBlock.Block.Gbx_CustomBlock", coord: (5, 6, 7), Direction.West);
 ```
+
+The block reference (path) should match the folders where the block file is supposed to be, *excluding* the "root" `Blocks` and adding the `_CustomBlock` suffix.
+
+- **Backslash is important here.** GBX.NET won't do any corrections for you in case you provide the forwardslash.
+- You **don't** include the `Blocks` folder name at the beginning.
+- Adding the `.Block.Gbx` extension is also important. `_CustomBlock` should always be after though.
+- To simplify repetitive backslashes, you can do `@"MyFolder\MyBlock.Item.Gbx"`.
 
 ## Embedding data to the ZIP
