@@ -22,7 +22,39 @@ The ZIP is structured the same way as UserData (the folder in My Documents, coul
 
 > (root) means root literally, it is *not* a folder
 
-The goal is to match these paths with the ID reference paths of blocks/items on the map.
+The goal is to **match these paths with the ID reference paths** of blocks/items on the map.
 
 > [!NOTE]
 > In TM2020 there's a bug that sometimes the ZIP stores the full path in its fullest when you first save the map - the folders include your drive letter and also potentially the Windows username. It's nothing to be largely scared about though, as **this problem dissappears after you reload the map editor and save again**. You shouldn't store the full paths otherwise.
+
+## Placing custom items correctly
+
+The easiest option to place a custom item currently is to use `PlaceAnchoredObject` on `CGameCtnChallenge`.
+
+Use this if your item is supposed to be in the `Items/MyFolder` called `MyItem.Item.Gbx`:
+
+```cs
+map.PlaceAnchoredObject(new("MyFolder\\MyItem.Item.Gbx", 26, "my_login"), absolutePosition: (32, 24, 16), pitchYawRoll: (0, 1, 2));
+```
+
+The item reference (path) should match the folders where the item is supposed to be, *excluding* the "root" `Items`.
+
+- **Backslash is important here.** GBX.NET won't do any corrections for you in case you provide the forwardslash.
+- You **don't** include the `Items` folder name at the beginning.
+- To simplify repetitive backslashes, you can use `@"MyFolder\MyItem.Item.Gbx"`.
+
+> [!NOTE]
+> This page will not cover details about the item ID/reference problems. Here, the collection `26` means a typical TM2020 item.
+
+## Placing custom blocks correctly
+
+The simplest way to place a custom block is to use `PlaceBlock` with the `string blockModel` overload on `CGameCtnChallenge`.
+
+Use this if your block is supposed to be in the `Blocks/MyFolder` called `MyBlock.Block.Gbx`:
+
+```cs
+var block = map.PlaceBlock("MyFolder\\MyBlock.Block.Gbx_CustomBlock", coord: (5, 6, 7), Direction.West);
+block.Author = "my_login";
+```
+
+## Embedding data to the ZIP
