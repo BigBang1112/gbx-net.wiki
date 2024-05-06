@@ -66,6 +66,36 @@ The block reference (path) should match the folders where the block file is supp
 - **Backslash is important here.** GBX.NET won't do any corrections for you in case you provide the forwardslash.
 - You **don't** include the `Blocks` folder name at the beginning.
 - Adding the `.Block.Gbx` extension is also important. `_CustomBlock` should always be after though.
-- To simplify repetitive backslashes, you can do `@"MyFolder\MyBlock.Item.Gbx"`.
+- To simplify repetitive backslashes, you can do `@"MyFolder\MyBlock.Block.Gbx"`.
+
+> Custom blocks also tend to include the block author in the `block.Author` property, but this isn't a requirement to embed the block. (luckily!)
 
 ## Embedding data to the ZIP
+
+To embed custom stuff, use `UpdateEmbeddedZipData` or `UpdateEmbeddedZipDataAsync` from `CGameCtnChallenge`. These methods ensure safe modification without much confusion, unlike working with `ZipArchive` from scratch. The Async method exists to allow async operations during the modification state.
+
+Slashes **don't** matter here. This only affects the ZIP format, which should understand both slashes and other things are handled internally by GBX.NET.
+
+Create entries directly with the relative path with all needed folders and then it's just a stream job.
+
+```cs
+map.UpdateEmbeddedZipData(zip =>
+{
+    var entry = zip.CreateEntry("Blocks/MyFolder/MyBlock.Item.Gbx");
+    using var entryStream = entry.Open();
+    using var fileStream = File.OpenRead("Any/Other/Path/MyBlock.Block.Gbx");
+    fileStream.CopyTo(entryStream);
+});
+```
+
+Here is the async example. Utilizing cancellation token is recommended.
+
+```cs
+await map.UpdateEmbeddedZipDataAsync(async (zip, cancellationToken) =>
+{
+    var entry = zip.CreateEntry("Blocks/MyFolder/MyBlock.Item.Gbx");
+    using var entryStream = entry.Open();
+    using var fileStream = File.OpenRead("Any/Other/Path/MyBlock.Block.Gbx");
+    await fileStream.CopyToAsync(entryStream, cancellationToken);
+});
+```
