@@ -13,7 +13,7 @@
   - **Builders - create new nodes extremely easily** *(soon)*
 - Intermediate
   - **Basic map modification** *(soon)*
-  - **Embedding custom items to a map** *(soon)*
+  - **[Embedding custom items to a map](Embedding-custom-items-to-a-map)**
   - **[Working with script metadata](Working-with-script-metadata)**
   - **Extracting samples from ghosts** *(later)*
   - **Fast header reading and writing** *(later)*
