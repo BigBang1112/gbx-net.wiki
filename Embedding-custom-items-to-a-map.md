@@ -66,7 +66,7 @@ The block reference (path) should match the folders where the block file is supp
 - **Backslash is important here.** GBX.NET won't do any corrections for you in case you provide the forwardslash.
 - You **don't** include the `Blocks` folder name at the beginning.
 - Adding the `.Block.Gbx` extension is also important. `_CustomBlock` should always be after though.
-- To simplify repetitive backslashes, you can do `@"MyFolder\MyBlock.Block.Gbx"`.
+- To simplify repetitive backslashes, you can do `@"MyFolder\MyBlock.Block.Gbx_CustomBlock"`.
 
 > Custom blocks also tend to include the block author in the `block.Author` property, but this isn't a requirement to embed the block. (luckily!)
 
