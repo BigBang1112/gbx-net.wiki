@@ -36,7 +36,7 @@ You cannot store `null` into traits.
 - Dictionary (associative array) with any combination of the types above
 - Struct (`ScriptStructTrait`) with any members of the types above
 
-> These types are strictly defined in [the source-generated code and source-generated method names](https://github.com/BigBang1112/gbx-net/blob/dev/Generators/GBX.NET.Generators/Engines/Script/CScriptTraitsMetadataMethodGenerator.cs). No generic handling is exposed by default, so it's not easily possible to create any other trait types than these above.
+> These types are strictly defined in [the source-generated code and source-generated method names](https://github.com/BigBang1112/gbx-net/blob/dev/Generators/GBX.NET.Generators/CScriptTraitsMetadataMethodGenerator.cs). No generic handling is exposed by default, so it's not easily possible to create any other trait types than these above.
 
 ## Declaring a trait
 
