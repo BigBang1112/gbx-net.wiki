@@ -19,6 +19,10 @@ The ZIP is structured the same way as UserData (the folder in My Documents, coul
     - *(folders and Item.Gbxs)*
   - Materials
     - *(folders and Mat.Gbxs)*
+  - ClubItems
+    - *(club ID folders - '56909' for example)*
+      - *Collection ZIP folder ('MidBarrierTech.zip' for example)*
+        - *(folders and Item.Gbxs)*
 
 > (root) means root literally, it is *not* a folder
 
@@ -69,6 +73,21 @@ The block reference (path) should match the folders where the block file is supp
 - To simplify repetitive backslashes, you can do `@"MyFolder\MyBlock.Block.Gbx_CustomBlock"`.
 
 > Custom blocks also tend to include the block author in the `block.Author` property, but this isn't a requirement to embed the block. (luckily!)
+
+## Placing club items correctly
+
+The easiest option to place a custom item currently is to use `PlaceAnchoredObject` on `CGameCtnChallenge`.
+
+Use this if your item is supposed to be in the `MidBarrierTech` folder called `v_MidBarrierTechDiagMirror.Item.Gbx` in the "Ealipse The Rock" club (ID: 37625) in the "MidBarrierTech" collection:
+
+```cs
+map.PlaceAnchoredObject(new("club:37625\\MidBarrierTech.zip\\MidBarrierTech\\v_MidBarrierTechDiagMirror.Item.Gbx", 26, "Ealipse"), absolutePosition: (32, 24, 16), pitchYawRoll: (0, 1, 2));
+```
+
+- **Backslash is important here.** GBX.NET won't do any corrections for you in case you provide the forwardslash.
+- You **don't** include the `Items` folder name here at all like when embedding to the zip.
+- Adding the `.Item.Gbx` extension is also important.
+- To simplify repetitive backslashes, you can do `@"club:37625\MidBarrierTech.zip\MidBarrierTech\v_MidBarrierTechDiagMirror.Item.Gbx"`.
 
 ## Embedding data to the ZIP
 
