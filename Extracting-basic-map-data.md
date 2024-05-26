@@ -1,5 +1,3 @@
-# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
-
 Getting some of the basic information about a certain map is probably the easiest thing you can do with GBX.NET. But I will also dedicate this tutorial to explain where it's good to use header parse over full parse methods.
 
 In this tutorial, we will try to extract:
@@ -15,20 +13,23 @@ In the README, you can see the table of recommended Gbx types to start with. Map
 
 ### Full Gbx parse, or is header enough?
 
-As it always will, the code starts with the parse of the Gbx map file. It is easier to work with `ParseNode` when we know what kind of node to expect. But do we choose `ParseNode` or `ParseNodeHeader` in this situation?
+As it always will, the code starts with the parse of the Gbx map file. It is easier to work with `ParseNode` when we know what kind of node to expect. But do we choose `ParseNode` or `ParseHeaderNode` in this situation?
 
 **Most of the time, you are better off parsing the full Gbx file.** There are only a few node types that have header chunks:
 - `CGameCtnChallenge`
 - `CGameCtnReplayRecord`
 - Anything that inherits `CGameCtnCollector`
 
-Gbx of a map (*.Map.Gbx or *.Challenge.Gbx) is known to have some basic information at the top of the file, so we will try getting the information with `ParseNodeHeader` first:
+Gbx of a map (*.Map.Gbx or *.Challenge.Gbx) is known to have some basic information at the top of the file, so we will try getting the information with `ParseHeaderNode` first:
 
 ```cs
-var map = GameBox.ParseNodeHeader<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
+var map = GameBox.ParseHeaderNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
 ```
 
 ### Does header have what we need?
+
+> [!WARNING]
+> This does not apply for GBX.NET 2 at the moment, only up to 1.2.6, but a solution is in works. 
 
 If the node has a good Gbx header reading support can be determined if the node inherits the `INodeHeader` interface. It's not an interface you can see directly, however, you can identify it easily in two ways:
 
@@ -70,10 +71,10 @@ Console.WriteLine(mapUid);
 ...are in the header! Now it's 4 properties though, and with a type we haven't talked about before.
 
 ```cs
-TimeInt32? bronzeMedal = map.TMObjective_BronzeTime;
-TimeInt32? silverMedal = map.TMObjective_SilverTime;
-TimeInt32? goldMedal = map.TMObjective_GoldTime;
-TimeInt32? authorMedal = map.TMObjective_AuthorTime;
+TimeInt32? bronzeMedal = map.BronzeTime;
+TimeInt32? silverMedal = map.SilverTime;
+TimeInt32? goldMedal = map.GoldTime;
+TimeInt32? authorMedal = map.AuthorTime;
 
 Console.WriteLine($"Bronze medal: {bronzeMedal.ToTmString()}");
 Console.WriteLine($"Silver medal: {silverMeda.ToTmString()}");
@@ -118,19 +119,19 @@ if (thumbnail == null)
 }
 ```
 
-If you want to work with the thumbnail picture through the `Bitmap` object from the `System.Drawing` namespace, you can reference the `GBX.NET.Imaging` package that will give additional extension methods to `CGameCtnChallenge` like `GetThumbnailBitmap()`, `ExportThumbnail()`, or `ImportThumbnail()`.
+If you want to work with the thumbnail picture through the `Bitmap` object from the `System.Drawing` namespace, you can reference the `GBX.NET.Imaging` package that will give additional extension methods to `CGameCtnChallenge` like `GetThumbnailBitmap()`, `ExportThumbnail()`, or `ImportThumbnail()`. You can also use Linux-compatible alternatives like `GBX.NET.Imaging.SkiaSharp` or `GBX.NET.Imaging.ImageSharp`.
 
 ### Environment
-
 - Environment is accessible from the header.
 - Environment is presented as **collection** internally.
+- The easiest way to get the environment is to use `GetEnvironment()` method.
 - The property `Collection` just translates the `MapInfo.Collection` into simpler access.
-- `Id` can be implicitly casted to `string`.
+- `Id` can be implicitly casted to `string`. `GetEnvironment()` does the same with an additional null check.
 
 Once you know this, environment-related job becomes easy.
 
 ```cs
-string environment = map.Collection;
+string environment = map.GetEnvironment();
 
 Console.WriteLine(environment);
 ```
@@ -145,12 +146,12 @@ Console.WriteLine(blockSize);
 
 ### Stunts time limit
 
-Now if you look into `GetHeaderMembers()`, there is nothing that really hints towards a time limit of anything.
+(TODO) Now if you look into `GetHeaderMembers()`, there is nothing that really hints towards a time limit of anything.
 
 For this, you would need to switch to full parse method:
 
 ```cs
-var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
+var map = Gbx.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
 ```
 
 This property is specifically stored in `ChallengeParameters`.
@@ -171,10 +172,10 @@ This is another case that you would expect to be in the header, but actually rea
 
 You can technically maybe use the `map.XML` contents to see it, but if you would want to change it later, then you will come into issues, as the mod definition in the body is the prefered way for the game.
 
-A new type called `FileRef` comes in:
+A new type called `PackDesc` comes in:
 
 ```cs
-FileRef mod = map.ModPackDesc;
+PackDesc mod = map.ModPackDesc;
 
 Console.WriteLine(mod.LocatorUrl);
 ```
@@ -186,7 +187,7 @@ It stores the file path, checksum, and the locator URL to use for downloading th
 # Final code
 
 ```cs
-var map = GameBox.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
+var map = Gbx.ParseNode<CGameCtnChallenge>("Path/To/My/Track.Map.Gbx");
 
 string mapName = map.MapName;
 
@@ -196,24 +197,24 @@ string mapUid = map.MapUid;
 
 Console.WriteLine(mapUid);
 
-TimeInt32? bronzeMedal = map.TMObjective_BronzeTime;
-TimeInt32? silverMedal = map.TMObjective_SilverTime;
-TimeInt32? goldMedal = map.TMObjective_GoldTime;
-TimeInt32? authorMedal = map.TMObjective_AuthorTime;
+TimeInt32? bronzeMedal = map.BronzeTime;
+TimeInt32? silverMedal = map.SilverTime;
+TimeInt32? goldMedal = map.GoldTime;
+TimeInt32? authorMedal = map.AuthorTime;
 
 Console.WriteLine($"Bronze medal: {bronzeMedal.ToTmString()}");
-Console.WriteLine($"Silver medal: {silverMeda.ToTmString()}");
+Console.WriteLine($"Silver medal: {silverMedal.ToTmString()}");
 Console.WriteLine($"Gold medal: {goldMedal.ToTmString()}");
 Console.WriteLine($"Author medal: {authorMedal.ToTmString()}");
 
 byte[]? thumbnail = map.Thumbnail;
 
-if (thumbnail == null)
+if (thumbnail is null)
 {
     Console.WriteLine("Map has no thumbnail.");
 }
 
-string environment = map.Collection;
+string environment = map.GetEnvironment();
 
 Console.WriteLine(environment);
 
