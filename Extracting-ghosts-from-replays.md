@@ -1,5 +1,3 @@
-# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
-
 Replay (internally called `CGameCtnReplayRecord`) is container of map + ghosts **or** MediaTracker clip, with additional parameters. Ghost (internally called `CGameCtnGhost`) or clip (internally called `CGameCtnMediaClip`) alone doesn't know where to render itself, so the replay object packs the map object with it to use for displaying and rendering.
 
 The goal is to extract all ghosts to a set of `.Ghost.Gbx` files, which means to `Save()` all of the ghost objects.
@@ -7,12 +5,12 @@ The goal is to extract all ghosts to a set of `.Ghost.Gbx` files, which means to
 To parse a replay, it's as simple as this:
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 ```
 
 Ghosts can appear strictly part of the replay (in the `replay.Ghosts` member) or part of the MediaTracker clip (in the `replay.Clip` member). For maximum flexibility, you should always check both places.
 
-- `Ghosts` should be `null` only if you're parsing the header using `Parse...Header()`. No need for `null` checks if you're doing the full parse.
+- `Ghosts` should be `null` only if you're parsing the header using `ParseHeader...()`. No need for `null` checks if you're doing the full parse.
 - `Clip` can be `null` if there's no custom MediaTracker work done to the replay. Always check for null first.
 
 > I recommend using the `<Nullable>enable</Nullable>` csproj attribute, as it makes things many times easier with null checking. GBX.NET fully supports the nullable reference type idea.
@@ -97,7 +95,7 @@ This should do the required job after executing the code. If you get any excepti
 # Final shorter code
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 foreach (CGameCtnGhost ghost in replay.GetGhosts())
 {
@@ -113,7 +111,7 @@ void ExtractGhost(CGameCtnGhost ghost)
 # Final "traditional" code
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 foreach (CGameCtnGhost ghost in replay.Ghosts!)
 {

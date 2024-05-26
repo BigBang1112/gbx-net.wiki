@@ -1,5 +1,3 @@
-# This page applies to GBX.NET 1.2.X and lower - updated 2.x.x info coming soon...
-
 Replay and ghost contain validation data that is used to, obviously, validate the run - to automatically check if the physics engine hasn't been modified before or during the run.
 
 This automatic validation method does not work for slow motion, so in these cases, you would rather wanna see the inputs visually to see if they are humanly doable. Or, you just want to know how people drive certain tracks or utilize the input list in different ways.
@@ -8,7 +6,7 @@ This automatic validation method does not work for slow motion, so in these case
 
 Inputs in these games are stored in the object of the **`CGameCtnGhost` class**. If you're working with a replay, you need to get to the ghost object first.
 
-The inputs can be seen inside `Inputs` collection (`ControlEntries` is now *obsolete*). Each element is an `IInput` representing **a change of state**. The new API added in 1.1.3 offers strongly-typed structs and you can differentiate them with **pattern matching** (see example below).
+The inputs can be seen inside `Inputs` collection. Each element is an `IInput` representing **a change of state**. The new API added in 1.1.3 offers strongly-typed structs and you can differentiate them with **pattern matching** (see example below).
 
 Here is a list of all the possible input (struct) names for these games:
 - `FakeDontInverseAxis` [`IInputState`] - Likely corresponds to the setting to invert the input directions.
@@ -35,7 +33,7 @@ There are two types of steers - `Steer` and `SteerOld`. They are wrapped under `
 This is the rough approach to go about reading inputs:
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 // Taking just the first ghost makes thing cleanerfor this example
 var ghost = replay.GetGhosts().FirstOrDefault();
@@ -95,7 +93,7 @@ Inputs in these games are stored in the object of the **`CGameCtnReplayRecord` c
 Getting the inputs from these kinds of replays is almost exactly the same as in TMU/TMUF/TM2, except you don't access the `CGameCtnGhost.Inputs`, but **the `CGameCtnReplayRecord.Inputs`**.
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 if (replay.Inputs is not null)
 {
@@ -158,7 +156,7 @@ Here is a list of all the currently recognized input (struct) names:
 Example:
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 // Taking just the first ghost makes thing cleaner
 var ghost = replay.GetGhosts().FirstOrDefault();
@@ -249,7 +247,7 @@ An input change can include the change of any of these (the property won't be nu
 Example:
 
 ```cs
-var replay = GameBox.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
+var replay = Gbx.ParseNode<CGameCtnReplayRecord>("Path/To/My/Replay.Replay.Gbx");
 
 // Taking just the first ghost makes thing cleaner
 var ghost = replay.GetGhosts().FirstOrDefault();
