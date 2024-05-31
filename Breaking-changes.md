@@ -2,6 +2,12 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 2.0.3
+
+- `CGameCtnCollector` `0x009` `Version` has been removed
+- `CGameCtnChallenge` `TMObjective_IsLapRace` and `IsLapRace` have been merged to `IsLapRace`
+- `CGameCtnChallenge` `TMObjective_NbLaps` and `NbLaps` have been merged to `NbLaps` (could cause inexact behavior, report to me in case)
+
 # 2.0.2
 
 - Added more ways to construct `Ident`
