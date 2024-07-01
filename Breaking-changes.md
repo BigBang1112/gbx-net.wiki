@@ -2,6 +2,10 @@ In case your interested version isn't documented enough, you can try using the [
 
 [![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
 
+# 2.0.5
+
+- Renamed `CPlugTree` `Translation` to `Location`
+
 # 2.0.4
 
 No breaking changes.
