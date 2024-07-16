@@ -1,7 +1,5 @@
 In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
 
-[![GBX.NET on fuget.org](https://www.fuget.org/packages/GBX.NET/badge.svg)](https://www.fuget.org/packages/GBX.NET)
-
 # 2.0.5
 
 - Renamed `CPlugTree` `Translation` to `Location`
@@ -57,7 +55,7 @@ No breaking changes.
 
 # 1.2.1
 
-- Using GBX.NET reflection [on Blazor WebAssembly projects](https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/configure-trimmer?view=aspnetcore-7.0) or projects with enabled trimming can break. Consider [turning off trimming of GBX.NET in this case](https://github.com/BigBang1112/gbx-net#trimming).
+- Using GBX.NET reflection [on Blazor WebAssembly projects](https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/configure-trimmer?view=aspnetcore-7.0) or projects with enabled trimming can break. Consider [turning off trimming of GBX.NET in this case](https://github.com/BigBang1112/gbx-net#trimming-tree-shaking).
 
 TODO
 
