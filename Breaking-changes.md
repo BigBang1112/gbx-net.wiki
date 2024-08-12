@@ -31,6 +31,10 @@ No breaking changes.
 
 A LOT. For any problem not mentioned here, don't hesitate to hit me up on Discord.
 
+- `FileRef` has changed to `PackDesc`
+  - Constructor has changed: version was removed and checksum is `UInt256`
+- `CGameCtnMediaBlock.Key` has changed to `IKey`
+
 TODO
 
 # 1.2.6
