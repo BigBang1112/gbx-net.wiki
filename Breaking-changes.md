@@ -51,6 +51,10 @@ A LOT. For any problem not mentioned here, don't hesitate to hit me up on Discor
 
 TODO
 
+# 1.2.7
+
+No breaking changes.
+
 # 1.2.6
 
 `Int4.Zero` returns `Int4` now.
