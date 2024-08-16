@@ -1,5 +1,12 @@
 In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
 
+# 2.0.7
+
+- `CGameCtnColection` `string DefaultZone` has changed to `DefaultZoneId`
+  - `DefaultZone` is now of type `CGameCtnZone`
+- `CGameCtnGhost` `Inputs` changed from `ImmutableArray` to `ImmutableList`
+- `CGameCtnReplayRecord` `InterfaceScriptInfos` changed from `ImmutableArray` to `ImmutableList`
+
 # 2.0.6
 
 - `Gbx.Compress` and `Gbx.Decompress` methods do not return `bool` anymore
