@@ -12,6 +12,7 @@ In case your interested version isn't documented enough, you can try using the [
 - `Gbx.Compress` and `Gbx.Decompress` methods do not return `bool` anymore
 - `Gbx.Recompress` method has been removed
 - Optional `includeUnassigned1` parameter from `CGameCtnChallenge.GetBlocks()` has been removed
+- `CPlugTreeVisualMip` `Levels` has changed from `IDictionary<float, CPlugTree>` to `IList<Level>`
 
 # 2.0.5
 
