@@ -21,6 +21,7 @@
   - **Advanced map modification** *(soon)*
   - **Creating a MediaTracker clip from scratch** *(soon)*
   - **Lightmap modification** *(later)*
+  - **Integrate GBX.NET with other languages** *(later)*
 
 ### Theoretical
 
