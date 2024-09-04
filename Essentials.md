@@ -106,7 +106,7 @@ string name = node switch
 
 ## Explicit parse 
 
-Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T : Node` methods.
+Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T : CMwNod` methods.
 
 It runs through a slightly modified code that does slightly simpler things than the Implicit parse. If the type cannot match `typeof(T)`, `InvalidCastException` is thrown.
 
@@ -134,7 +134,7 @@ Smaller switch statement of classes allows effective trimming that can reduce th
 
 Explicit parse is still considered fairly experimental and it might sometimes fail its job.
 
-In practice, implicit parse is more flexible to use in production, while explicit parse is better suitable for simplicity, lightweightness, critical-performance tasks, or testing.
+In practice, implicit parse is more flexible to use in production, while explicit parse is better suited for simplicity, lightweightness, critical-performance tasks, or testing.
 
 # Basics about saving/writing
 
@@ -178,7 +178,7 @@ Engine objects (nodes) are serialized back into Gbx by using **data chunks**.
 
 Each node should include at least 1 chunk in its `Chunks` property, to be written properly. If a chunk is not included, the node loses information contained in that chunk - default values are going to be used on the node.
 
-**Chunks have a backwards compatibility feature.** That means the newer Trackmania games can recognize older chunks, but older Trackmania games cannot recognize newer chunks - so if you want to guarantee the highest accessibility of the Gbx file, choose the oldest chunks possible that serializes the information you need (but not too old as very very old chunks - like 15+ years super obsolete information - get discarded over time). The older the chunk is, the lower the chunk part of the ID is (last 3 digits of the ID).
+**Chunks have a backwards compatibility feature.** That means the newer Trackmania games can recognize older chunks, but older Trackmania games cannot recognize newer chunks - so if you want to guarantee the highest accessibility of the Gbx file, choose the oldest chunks possible that serialize the information you need (but not too old as very very old chunks - like 15+ years super obsolete information - get discarded over time). The older the chunk is, the lower the chunk part of the ID is (last 3 digits of the ID).
 
 > You don't have to deal with the chunk choice if you use node builders from the `GBX.NET.Builders` namespace (the `.Create()` static method on certain nodes). It is the recommended approach, but of course if that node builder is available.
 
