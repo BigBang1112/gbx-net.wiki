@@ -118,3 +118,21 @@ await map.UpdateEmbeddedZipDataAsync(async (zip, cancellationToken) =>
     await fileStream.CopyToAsync(entryStream, cancellationToken);
 });
 ```
+
+### Optimization tips
+
+You can also use the [`ZipArchive.CreateEntry(String, CompressionLevel)`](https://learn.microsoft.com/en-us/dotnet/api/system.io.compression.ziparchive.createentry?view=net-8.0#system-io-compression-ziparchive-createentry(system-string-system-io-compression-compressionlevel)) overload with `System.IO.Compression.CompressionLevel` set as `SmallestSize` to squeeze as many bytes as possible.
+
+It is also recommended to decompress the Gbx before packing it into the zip so that the deflate algorithm can kick in more efficiently:
+
+```cs
+map.UpdateEmbeddedZipData(zip =>
+{
+    var entry = zip.CreateEntry("Blocks/MyFolder/MyBlock.Item.Gbx", CompressionLevel.SmallestSize);
+    using var entryStream = entry.Open();
+    using var fileStream = File.OpenRead("Any/Other/Path/MyBlock.Block.Gbx");
+    Gbx.Decompress(input: fileStream, output: entryStream);
+});
+```
+
+Within `UpdateEmbeddedZipData`, you should also embed multiple items, preferably all of them, as unpacking and packing zip bytes for hundreds of individual items will end up being expensive and slow.
