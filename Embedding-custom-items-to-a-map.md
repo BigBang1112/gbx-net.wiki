@@ -123,6 +123,8 @@ await map.UpdateEmbeddedZipDataAsync(async (zip, cancellationToken) =>
 
 You can also use the [`ZipArchive.CreateEntry(String, CompressionLevel)`](https://learn.microsoft.com/en-us/dotnet/api/system.io.compression.ziparchive.createentry?view=net-8.0#system-io-compression-ziparchive-createentry(system-string-system-io-compression-compressionlevel)) overload with `System.IO.Compression.CompressionLevel` set as `SmallestSize` to squeeze as many bytes as possible.
 
+> In theory, `SmallestSize` should be the most efficient, but for some reason, it may compress worse than `Optimal` (the equivalent of not specifying the `CompressionLevel`). You may need to seek third-party libraries if you want to compress more efficiently.
+
 It is also recommended to decompress the Gbx before packing it into the zip so that the deflate algorithm can kick in more efficiently:
 
 ```cs
