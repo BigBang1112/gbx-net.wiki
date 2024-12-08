@@ -33,7 +33,7 @@ To just explore the embedded ZIP, there are two options:
 - Export `EmbeddedZipData` byte array to a file and open the file in your favorite ZIP browser.
 
 > [!NOTE]
-> In TM2020 there's a bug that sometimes the ZIP stores the full path in its fullest when you first save the map - the folders include your drive letter and also potentially the Windows username. It's nothing to be largely scared about though, as **this problem dissappears after you reload the map editor and save again**. You shouldn't store the full paths otherwise.
+> In TM2020 there's a bug that sometimes the ZIP stores the full path in its fullest when you first save the map - the folders include your drive letter and also potentially the Windows username. It's nothing to be largely scared about though, as **this problem dissappears after you reload the map editor and save again**. You shouldn't store the full paths otherwise. For club items, you can see it as `<fake>/MemoryTemp/FavoriteClubItems`.
 
 ## Placing custom items correctly
 
