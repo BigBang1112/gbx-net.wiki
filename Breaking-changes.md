@@ -6,7 +6,7 @@ In case your interested version isn't documented enough, you can try using the [
 
 # 2.1.0
 
-- All `IList` members have changed to the `List` class - this shouldn't break almost anything
+- All `IList` members have changed to the `List` class - this shouldn't break almost anything functionally
 - `CGameCtnBlock` `Variant` and `SubVariant` are no longer nullable
 
 # 2.0.9
