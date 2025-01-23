@@ -6,15 +6,16 @@ In case your interested version isn't documented enough, you can try using the [
 
 # 2.1.0
 
-TODO
+- All `IList` members have changed to the `List` class - this shouldn't break almost anything
+- `CGameCtnBlock` `Variant` and `SubVariant` are no longer nullable
 
 # 2.0.9
 
-TODO
+No breaking changes.
 
 # 2.0.8
 
-TODO
+- Changed `CPlugMaterialUserInst` `SurfaceGameplayId` from `byte` to `CPlugMaterialUserInst.GameplayId` and `SurfacePhysicId` to `CPlugSurface.MaterialId`
 
 # 2.0.7
 
