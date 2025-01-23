@@ -1,5 +1,21 @@
 In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
 
+# 2.1.1
+
+- `GbxRefTable.ExternalData` has been removed (changed to `ExternalNodes`, which is a new solution to the problem)
+
+# 2.1.0
+
+TODO
+
+# 2.0.9
+
+TODO
+
+# 2.0.8
+
+TODO
+
 # 2.0.7
 
 - `CGameCtnColection` `string DefaultZone` has changed to `DefaultZoneId`
