@@ -80,7 +80,7 @@ if (ghost.Inputs is not null)
 }
 ```
 
-> The inputs are pretty much always ordered by timestamp, but it's something to not completely rely on. In older games, this may be much less often the case.
+> The inputs are pretty much always ordered by time, but it's something to not completely rely on. In older games, this may be much less often the case.
 
 You can also filter inputs with handy LINQ methods like `OfType<T>()`.
 
@@ -186,7 +186,7 @@ foreach (IInput input in playerInputs.Inputs)
 
     // NOTE: StartOffset is not currently included in IInput structs and needs to be adjusted
     // This is no longer needed since 1.2.0
-    var timestamp = input.Timestamp + startOffset;
+    var time = input.Time + startOffset;
 
     // Pattern matching via switch
     switch (input)
@@ -207,12 +207,12 @@ foreach (IInput input in playerInputs.Inputs)
     }
 
     // Advanced pattern matching
-    if (input is IInputSteer { Value < 10 } steerUnder10)
+    if (input is SteerTM2020 { Value < 10 } steerUnder10)
     {
         // something
     }
     
-    // Print out the input string representation, using a timestamp relative to 0
+    // Print out the input string representation, using a time relative to 0
     Console.WriteLine(input.ToString());
 }
 ```
