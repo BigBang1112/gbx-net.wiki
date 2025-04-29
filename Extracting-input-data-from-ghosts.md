@@ -124,7 +124,7 @@ The storage of data is tick-based. The number of counted ticks can be seen with 
 
 It is worth noting that Trackmania 2020 also **has a player type called `CharacterPilot`** which has its own dedicated inputs, which on the other hand vehicle doesn't use.
 
-> It is not possible to (easily) modify inputs, because it's complicated, but also because there's no good reason to do it in general.
+> It is not possible to (easily) modify TM2020 inputs, because it's complicated, but also because there's no good reason to do it in general.
 
 ### `Inputs` approach
 
@@ -333,6 +333,8 @@ It is also possible to read ghost inputs from ghost visual samples in some way, 
 ## Extracting inputs from Shootmania
 
 Shootmania follows a (roughly?) similar data structure to TM2020, but most importantly, the GBX.NET API is similar. The current latest version is `_2017_09_12`.
+
+> It is not possible to (easily) modify Shootmania inputs, because it's complicated, but also because there's no good reason to do it in general.
 
 ### `Inputs` approach
 
