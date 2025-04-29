@@ -2,8 +2,6 @@ Replay and ghost contain validation data that is used to, obviously, validate th
 
 This automatic validation method does not work for slow motion, so in these cases, you would rather wanna see the inputs visually to see if they are humanly doable. Or, you just want to know how people drive certain tracks or utilize the input list in different ways.
 
-> It is not possible to (easily) modify inputs, because it's complicated, but also because there's no good reason to do it in general.
-
 ## Extracting inputs from TMU/TMNF/TMUF/TMT/TM2 ghosts
 
 Inputs in these games are stored in the object of the **`CGameCtnGhost` class**. If you're working with a replay, you need to get to the ghost object first.
@@ -125,6 +123,8 @@ The focused property is the `CGameCtnGhost.PlayerInputs` (class `PlayerInputData
 The storage of data is tick-based. The number of counted ticks can be seen with the `Ticks` property, which is used to determine the correct length of data, as the data is stored via bits, not bytes.
 
 It is worth noting that Trackmania 2020 also **has a player type called `CharacterPilot`** which has its own dedicated inputs, which on the other hand vehicle doesn't use.
+
+> It is not possible to (easily) modify inputs, because it's complicated, but also because there's no good reason to do it in general.
 
 ### `Inputs` approach
 
