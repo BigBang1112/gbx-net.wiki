@@ -19,6 +19,7 @@ In case your interested version isn't documented enough, you can try using the [
 # 2.1.1
 
 - `GbxRefTable.ExternalData` has been removed (changed to `ExternalNodes`, which is a new solution to the problem)
+- `CGameItemModel`: `Cameras` and `NadeoSkinFids` are wrapped to `External<>`
 
 # 2.1.0
 
