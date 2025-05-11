@@ -1,4 +1,20 @@
-In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://www.fuget.org/packages/GBX.NET) and set the API diff version.
+In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://hub.docker.com/r/babysnakes/fugetgallery) and set the API diff version.
+
+# 2.1.2
+
+- `CGameCtnReplayRecord`:
+  - `Game` was moved to `Ghosts[0].Validate_ExeVersion`
+  - `Extras` was moved to unknown values
+- `CGameCtnCollection`:
+  - `CollectionIconFid` -> `IconSmallFid`
+  - `HasCollectionIconFid` -> `IconSmallFid is not null`
+  - `HasIconFid` -> `IconFid is not null`
+  - `IconCollection` -> `IconSmallFullName`
+  - `IconEnv` -> `IconFullName`
+  - `MapFid` -> `MapFullName`
+  - `MapCoordDesc`, `MapCoordElem`, `MapCoordIcon` are no longer nullable
+- `CPlugEntRecordData.ReadWrite` moved to explicit `IReadableWritable` implementation
+- Removed `ZLibDataAttribute`
 
 # 2.1.1
 
