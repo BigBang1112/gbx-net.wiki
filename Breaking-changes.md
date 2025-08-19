@@ -2,7 +2,8 @@ In case your interested version isn't documented enough, you can try using the [
 
 # 2.2.1
 
-TODO
+- `CGameCtnBlockInfo` `IntroInfo` and `PodiumInfo` were made `CMwNod` from `CGamePodiumInfo` (mapping issues)
+- `CPlugMediaClipList` `MediaClipFids` is now `External<>`
 
 # 2.2.0
 
