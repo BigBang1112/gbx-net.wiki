@@ -1,8 +1,23 @@
 In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://hub.docker.com/r/babysnakes/fugetgallery) and set the API diff version.
 
-# 2.2.0
+# 2.2.1
 
 TODO
+
+# 2.2.0
+
+- `CGameCtnBlock` `PhyCharSpecialProperty` changed type from `CScenePhyCharSpecialProperty` to `CPlugCharPhySpecialProperty`, and with that, `CScenePhyCharSpecialProperty` was removed
+- `CGameCtnBlockUnitInfo` `Clips*`, `CMwRefBuffer` `Nods`, `CPlugParticleEmitterModel` `ParticleEmitterSubModels` are now `External<>`
+- `CGameCtnCampaign` `MapGroups` was renamed to `ChallengeGroups`
+- `CGameCtnCollection` `Collection` type changed from `string?` to `Id?`
+- Moved `CHmsSoundSource`'s `CMwNod AudioSound` to `CPlugSound PlugSound`
+- `CPlugGameSkin`:
+  - `Fids` -> `CustomizableFids`
+  - `ParentPackDesc` -> `PainterTextureName`
+  - `RelativeSkinDirectory` -> `DirName`
+- `CPlugLight` `GxLightModel` renamed to `Light`
+- `CPlugLight` `MotionManagers` renamed to `MotionManagerModels`
+- `CSceneMessageHandler` `Script` renamed to `OnClickScript`
 
 # 2.1.2
 
