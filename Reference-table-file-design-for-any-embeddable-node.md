@@ -72,3 +72,8 @@ If a node has `CMwNod.File` filled, it will always prioritize that when writing 
 
 If the file is not found, the exception will be ignored and the file will be extracted from it.
 
+## Conclusion
+
+- Node member is one and only
+- External node that is present but not found is considered an *exception*
+- Any node member can be swapped with an external file
