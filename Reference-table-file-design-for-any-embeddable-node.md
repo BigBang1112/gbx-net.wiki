@@ -74,6 +74,6 @@ If the file is not found, the exception will be ignored and the file will be ext
 
 ## Conclusion
 
-- Node member is one and only
+- Node member is one and only (no `...File` extensions bloating in the way)
 - External node that is present but not found is considered an *exception*
 - Any node member can be swapped with an external file
