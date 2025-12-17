@@ -1,0 +1,74 @@
+This is a design - plan for a potentially reliable solution better than the current one. It is expected to be majorly breaking or change major things.
+
+- Planned for release if realized: 2.5+ or 3.0
+
+## Idea
+
+There's a limitation with referencing nodes as files. As long as the node member doesn't have a `...File` suffixed member, it cannot be used to reference another Gbx file. This can limit possiblities with node referencing if there's no `...File` suffixed `GbxRefTableFile`, but it also bloats the class with additional `...File` members, ruining the general overview of the class. It also introduces a lot of code duplication that was often generated but it also had to be pasted manually a couple of times.
+
+The potential solution could've been a wrapper like `External<T> where T : CMwNod`, however, those introduce additional layer of access `EntityModelEdition.Node.MeshCrystal.Node.Layers...`, which is not wanted for code clarity and would be a large-scale breaking change.
+
+Another possible solution could be discriminated unions, but those are more intended for distincting different objects under the same logical name, which makes them less practical to work with for simple purposes, and they don't reduce the access layer any further than the wrapper above.
+
+So instead, the **`...File` could be put as a member of `CMwNod` instead of next to the node member.**
+
+## Technical solution
+
+Having the node file directly as part of the node allows the best from both worlds - easy member access, cleaner class structure, and any externally referencable node. But it's not for free:
+
+- If there's an external node reference (doesn't matter if it exists on the drive), the type of the member is also instantiated (currently, if the file doesn't exist, the node is `null`).
+- All currently abstract engine classes need to be made instantiable (remove `abstract` keywords) and support `new T()` or `new T(GbxRefTableFile)`, because the real type of the file cannot be determined without the file itself.
+- If the external node exists on the drive, it is loaded automatically as usual, **no breaking change there if you use just node members** and not the file ones. If there's a parsing error on that node, it will throw an exception like it does since `2.3.0` (2.2.2 and below return null on errors).
+
+Up to here, as long as you have all Gbx references on a drive, this is not breaking, and users that use only these aspects shouldn't be affected.
+
+### The breaking part
+
+If the external node **doesn't** exist on the drive, the file is stored in the new `CMwNod.File` member (TBD: find potential collisions, perhaps choose better name). **The node member will no longer be `null` if the file is not available.**
+
+This creates a new problem where all of the node instance members are set to their default values, so it gives false assumption of everything working as expected, even though the default value policy will be unreliable and confusing in the end. To avoid that:
+
+**Throw a `ReferenceFileNotFoundException` styled form of exception when accessing a node member with an external file that's not present.**
+
+This can be annoying when using the library on Gbxs where not all of them are present in your folders (explorers, data exporters, partial data exports), places where you sometimes don't have all the files but you still try to apply a large scale data export, but those could be considered rare and an *exception* in all of the problems there. In places where it is not guaranteed by design to have all Gbx files present, there will need to be exception handling added (ways to reduce the syntax bloat to be explained below).
+
+The `ReferenceFileNotFoundException` kind of exception will also provide the property `File`, referencing the original `GbxRefTableFile`, which you can use to visualize the missing file problem, and handle it less like an error if you need to (Explorer would need that very much).
+
+Finally, the previous `...File` member present in various places is removed.
+
+The biggest problem is probably that the `ReferenceFileNotFoundException` can kill the entire following code while it would be preferable in many cases for it to just be nullable. Therefore, exception should be the default, and preference of `null` should be opt-in. It would look something like this:
+
+```cs
+interface INullableReferenceFiles<TNode> where TNode : CMwNod
+{
+    TResult? AsNullable<TResult>(Func<TNode, TResult> memberFunc);
+}
+
+class CMwNod : INullableReferenceFiles<CMwNod>
+{
+    public TResult? AsNullable<TResult>(Func<CMwNod, TResult> memberFunc)
+    {
+        try
+        {
+            return memberFunc(this);
+        }
+        catch (ReferenceFileNotFoundException)
+        {
+            return default;
+        }
+    }
+}
+```
+
+## How to parse external nodes with this approach
+
+Instead of passing the reference to the node member and the file member, only the node member reference is passed, always created, and in case of an external node, the file is stored inside the node instead of next to it.
+
+If the node member is accessed with a property getter, the current member is swapped with the loaded one, and the file is referenced over. For async operation, some code might still need to be generated additionally.
+
+## How to write it back
+
+If a node has `CMwNod.File` filled, it will always prioritize that when writing back. If it's null, it will be considered as an embedded node.
+
+If the file is not found, the exception will be ignored and the file will be extracted from it.
+
