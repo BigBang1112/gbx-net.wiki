@@ -17,7 +17,7 @@ So, instead: the **`...File` could be moved to a member of `CMwNod` instead of b
 Having the node file directly as part of the node allows the best from both worlds - easy member access, cleaner class structure, and any externally referencable node. But it's not for free:
 
 - If there's an external node reference (doesn't matter if it exists on the drive), the type of the member is also instantiated (currently, if the file doesn't exist, the node is `null`).
-- All currently abstract engine classes need to be made instantiable (remove `abstract` keywords) and support `new T()` or `new T(GbxRefTableFile)`, because the real type of the file cannot be determined without the file itself.
+- All currently abstract engine classes need to be made instantiable (remove `abstract` keywords) and support `new T()` or `new T(GbxRefTableFile)`, because the real type of the file cannot be determined without the file data itself.
 - If the external node exists on the drive, it is loaded automatically as usual, **no breaking change there if you use just node members** and not the file ones. If there's a parsing error on that node, it will throw an exception like it does since `2.3.0` (2.2.2 and below return null on errors).
 
 Up to here, as long as you have all Gbx references on a drive, this is not breaking, and users that use only these aspects shouldn't be affected.
