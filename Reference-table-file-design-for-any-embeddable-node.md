@@ -10,7 +10,7 @@ The potential solution could've been a wrapper like `External<T> where T : CMwNo
 
 Another possible solution could be discriminated unions, but those are more intended for distincting different objects under the same logical name, which makes them less practical to work with for simple purposes, and they don't reduce the access layer any further than the wrapper above.
 
-So instead, the **`...File` could be put as a member of `CMwNod` instead of next to the node member.**
+So, instead: the **`...File` could be moved to a member of `CMwNod` instead of being next to the node member.**
 
 ## Technical solution
 
