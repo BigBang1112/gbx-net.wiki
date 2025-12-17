@@ -8,7 +8,7 @@ There's a limitation with referencing nodes as files. As long as the node member
 
 The potential solution could've been a wrapper like `External<T> where T : CMwNod`, however, those introduce additional layer of access `EntityModelEdition.Node.MeshCrystal.Node.Layers...`, which is not wanted for code clarity and would be a large-scale breaking change.
 
-Another possible solution could be discriminated unions, but those are more intended for distincting different objects under the same logical name, which makes them less practical to work with for simple purposes, and they don't reduce the access layer any further than the wrapper above.
+Another possible solution could be discriminated unions, but those are more intended for distincting different objects under the same logical name, which makes them less practical to work with for simple purposes, and they don't reduce the access layer any further than the wrapper above. They are basically handy for Web APIs more than anything.
 
 So, instead: the **`...File` could be moved to a member of `CMwNod` instead of being next to the node member.**
 
