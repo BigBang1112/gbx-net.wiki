@@ -66,7 +66,7 @@ Instead of passing the reference to the node member and the file member, only th
 
 If the node member is accessed with a property getter, the current member is swapped with the loaded one, and the file is referenced over. For async operation, some code might still need to be generated additionally.
 
-## How to write it back
+## How to write them back
 
 If a node has `CMwNod.File` filled, it will always prioritize that when writing back. If it's null, it will be considered as an embedded node.
 
