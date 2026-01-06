@@ -1,5 +1,18 @@
 In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://hub.docker.com/r/babysnakes/fugetgallery) and set the API diff version.
 
+# 2.3.0
+
+- `CGamePlayerProfile` `ProfileDescription` is now `Description`
+- `CMotionEmitterLeaves.Chunk0804C001` has been removed (for some reason)
+- `CPlugShader`:
+  - `Flags` is now `RequirementFlags`
+  - `short` `VisibleId` is now `ushort` `VisibleIdFlags`
+- Deconstructors for `FakeFinishLine` and `FakeIsRaceRunning` have changed to use `uint` `Data`
+
+# 2.2.2
+
+- `CGameCtnCampaign` `ChallengeGroupsId` has been removed
+
 # 2.2.1
 
 - `CGameCtnBlockInfo` `IntroInfo` and `PodiumInfo` were made `CMwNod` from `CGamePodiumInfo` (mapping issues)
