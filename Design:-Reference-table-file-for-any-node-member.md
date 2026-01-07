@@ -24,7 +24,7 @@ Up to here, as long as you have all Gbx references on a drive, this is not break
 
 ### The breaking part
 
-If the external node **doesn't** exist on the drive, the file is stored in the new `CMwNod.File` member (TBD: find potential collisions, perhaps choose better name). **The node member will no longer be `null` if the file is not available.**
+If the external node **doesn't** exist on the drive, the file is stored in the new `CMwNod.File` or `CMwNod.ReferenceFile` member (TBD: find potential collisions, perhaps choose better name). **The node member will no longer be `null` if the file is not available.**
 
 This creates a new problem where all of the node instance members are set to their default values, so it gives false assumption of everything working as expected, even though the default value policy will be unreliable and confusing in the end. To avoid that:
 
