@@ -138,7 +138,7 @@ The same should be obviously expected with other enumerables like `Dictionary`, 
 
 ## Realization
 
-Every `CMwNod` will need to have specialized getter that will throw on missing reference table files. This may be wrapped into a single `protected` method that will handle it all, but it would be still better to generate it directly via v2 chunk generation.
+Every `CMwNod` will need to have specialized getter that will throw on missing reference table files. This may be wrapped into a single `protected` method that will handle it all, but it would be still better to generate it directly via v2 chunk generation, which should be realized earlier.
 
 ## Conclusion
 
