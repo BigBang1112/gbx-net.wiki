@@ -136,6 +136,10 @@ public class ThrowingList<T> : IList<T>
 
 The same should be obviously expected with other enumerables like `Dictionary`, but this type is luckily not recommended for data consistency (order especially) during de/serialization.
 
+## Realization
+
+Every `CMwNod` will need to have specialized getter that will throw on missing reference table files. This may be wrapped into a single `protected` method that will handle it all, but it would be still better to generate it directly via v2 chunk generation.
+
 ## Conclusion
 
 - Node member is one and only (no `...File` extensions bloating in the way)
