@@ -60,7 +60,7 @@ class CMwNod : INullableReferenceFiles<CMwNod>
 }
 ```
 
-Additionally, you cannot replace a *missing* file in `CMwNod.ReferenceFile` directly, you will have to create a new node instance with the `ReferenceFile` set inside. This could be a flaw for picking the right class types, as all base classes could be theoretically passed, so a cleaner way to create "referenced nodes" should be considered.
+Additionally, you cannot replace a *missing* file in `CMwNod.ReferenceFile` directly due to the exception restricting the access, you will have to create a new node instance with the `ReferenceFile` set inside. This could be a flaw for picking the right class types, as all base classes could be theoretically passed, so a cleaner way to create "referenced nodes" should be considered.
 
 ## How to parse external nodes with this approach
 
