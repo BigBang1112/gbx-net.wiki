@@ -134,6 +134,8 @@ public class ThrowingList<T> : IList<T>
 }
 ```
 
+The same should be obviously expected with other enumerables like `Dictionary`, but this type is luckily not recommended for data consistency (order especially) during de/serialization.
+
 ## Conclusion
 
 - Node member is one and only (no `...File` extensions bloating in the way)
