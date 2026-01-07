@@ -60,6 +60,8 @@ class CMwNod : INullableReferenceFiles<CMwNod>
 }
 ```
 
+Additionally, you cannot replace a missing file in `CMwNod.ReferenceFile` directly, you will have to create a new node instance with the `ReferenceFile` set inside. This could be a flaw for picking the right class types, as all base classes could be theoretically passed, so a cleaner way to create "referenced nodes" should be considered.
+
 ## How to parse external nodes with this approach
 
 Instead of passing the reference to the node member and the file member, only the node member reference is passed, always created, and in case of an external node, the file is stored inside the node instead of next to it.
