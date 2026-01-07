@@ -74,6 +74,66 @@ If a node has `CMwNod.File` filled, it will always prioritize that when writing 
 
 If the file is not found, the exception will be ignored and the file will be extracted from it.
 
+## Issue with arrays and lists
+
+Arrays and lists cannot offer the same experience as property getter. You cannot throw an exception when accessing specific elements. This may need to create a new type of list (something like `NodList` or `NodArray`). It doesn't need a complete revert to `IList` everywhere, as this is a concern only with nodes. AI generated example:
+
+```cs
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+public class ThrowingList<T> : IList<T>
+{
+    private readonly IList<T> _inner;
+    private readonly Func<int, T, bool> _shouldThrow;
+
+    public ThrowingList(IList<T> inner, Func<int, T, bool> shouldThrow)
+    {
+        _inner = inner ?? throw new ArgumentNullException(nameof(inner));
+        _shouldThrow = shouldThrow ?? throw new ArgumentNullException(nameof(shouldThrow));
+    }
+
+    public T this[int index]
+    {
+        get
+        {
+            var value = _inner[index];
+            if (_shouldThrow(index, value))
+                throw new InvalidOperationException($"Access denied at index {index}");
+            return value;
+        }
+        set => _inner[index] = value;
+    }
+
+    public int Count => _inner.Count;
+    public bool IsReadOnly => _inner.IsReadOnly;
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        for (int i = 0; i < _inner.Count; i++)
+        {
+            var value = _inner[i];
+            if (_shouldThrow(i, value))
+                throw new InvalidOperationException($"Enumeration denied at index {i}");
+            yield return value;
+        }
+    }
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    // Pass-through members
+    public void Add(T item) => _inner.Add(item);
+    public void Clear() => _inner.Clear();
+    public bool Contains(T item) => _inner.Contains(item);
+    public void CopyTo(T[] array, int arrayIndex) => _inner.CopyTo(array, arrayIndex);
+    public int IndexOf(T item) => _inner.IndexOf(item);
+    public void Insert(int index, T item) => _inner.Insert(index, item);
+    public bool Remove(T item) => _inner.Remove(item);
+    public void RemoveAt(int index) => _inner.RemoveAt(index);
+}
+```
+
 ## Conclusion
 
 - Node member is one and only (no `...File` extensions bloating in the way)
