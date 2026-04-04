@@ -1,5 +1,21 @@
 In case your interested version isn't documented enough, you can try using the [FuGet Explorer](https://hub.docker.com/r/babysnakes/fugetgallery) and set the API diff version.
 
+# 2.4.1
+
+No breaking changes.
+
+# 2.4.0
+
+TODO
+
+# 2.3.4
+
+No breaking changes.
+
+# 2.3.3
+
+No breaking changes.
+
 # 2.3.2
 
 No breaking changes.
