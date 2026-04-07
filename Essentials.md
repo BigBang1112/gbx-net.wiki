@@ -1,4 +1,4 @@
-Gbx is a serialized object in the GameBox engine. This object can be either shared around or is loaded from internal game files and used by the game. The library tries to follow the object orientation like in the actual engine.
+Gbx is a serialized object in the Nadeo's engine. This object can be either shared around or is loaded from internal game files and used by the game. The library tries to follow the object orientation like in the actual engine.
 
 # Basics about parsing/reading
 
@@ -106,9 +106,9 @@ string name = node switch
 
 ## Explicit parse 
 
-Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T : CMwNod` methods.
+Explicit parse is represented by the **generic** `Gbx.Parse...<T>() where T : CMwNod` methods.
 
-If the type cannot match `typeof(T)`, `InvalidCastException` is thrown.
+It is an alternative way to write `(T)Gbx.Parse(...)`. If the type cannot match `typeof(T)`, `InvalidCastException` is thrown.
 
 ```cs
 using GBX.NET;
@@ -116,7 +116,7 @@ using GBX.NET.Engines.Game;
 
 Gbx.LZO = new GBX.NET.LZO.MiniLZO();
 
-GameBox<CGameCtnChallenge> gbx = GameBox.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
+Gbx<CGameCtnChallenge> gbx = Gbx.Parse<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 ```cs
@@ -125,7 +125,7 @@ using GBX.NET.Engines.Game;
 
 Gbx.LZO = new GBX.NET.LZO.MiniLZO();
 
-CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
+CGameCtnChallenge node = Gbx.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx");
 ```
 
 You cannot use Explicit parse on unknown Gbx files.
@@ -166,7 +166,7 @@ node.Save("ModifiedMap.Map.Gbx");
 
 You can in fact save **any supported** `CMwNod` object to a Gbx file! Supported means that it has all `ReadWrite`/`Write` methods fully coded. Some nodes can be explicitly **not supported** with the `WritingNotSupportedAttribute`, like the `CGameCtnReplayRecord`.
 
-> If `CMwNod.Save()` variant is used, the `CMwNod` is wrapped to a new `GameBox<T>` object.
+> If `CMwNod.Save()` variant is used, the `CMwNod` is wrapped to a new `Gbx<T>` object. It runs `ToGbx` behind the scenes doing the job.
 
 ## Chunks
 
