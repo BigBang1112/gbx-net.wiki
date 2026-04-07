@@ -108,7 +108,7 @@ string name = node switch
 
 Explicit parse is represented by the **generic** `GameBox.Parse...<T>() where T : CMwNod` methods.
 
-It runs through a slightly modified code that does slightly simpler things than the Implicit parse. If the type cannot match `typeof(T)`, `InvalidCastException` is thrown.
+If the type cannot match `typeof(T)`, `InvalidCastException` is thrown.
 
 ```cs
 using GBX.NET;
@@ -130,11 +130,7 @@ CGameCtnChallenge node = GameBox.ParseNode<CGameCtnChallenge>("RandomMap.Map.Gbx
 
 You cannot use Explicit parse on unknown Gbx files.
 
-Smaller switch statement of classes allows effective trimming that can reduce the library size much more than it is able to with the Implicit parse.
-
-Explicit parse is still considered fairly experimental and it might sometimes fail its job.
-
-In practice, implicit parse is more flexible to use in production, while explicit parse is better suited for simplicity, lightweightness, critical-performance tasks, or testing.
+In practice, implicit parse is more flexible to use in production, while explicit parse is better suited for simplicity or testing.
 
 # Basics about saving/writing
 
@@ -188,20 +184,6 @@ Each node should include at least 1 chunk in its `Chunks` property, to be writte
 
 Instead of `Gbx` class, the `GameBox` class is used.
 
-## Implicit parse
-
-Type is determined from the class ID, then instantiated using reflection (versions below 1.1) or via source-generated switch statement (versions +1.1).
-
-## Explicit parse 
-
-It behaves **identically** like the implicit parse, except the type is known at compile-time, therefore there's no pattern matching involved.
-
-There's no real performance benefit by using the explicit parse from the implicit parse.
-
 ## Saving
 
 If you're modifying the main node, then to be directly saved, `GameBox.Header` property information is ignored and is replaced with a new one in the Gbx binary, while `GameBox.Header` property is **still going to be unchanged**.
-
-## Property lag
-
-Certain properties lag in old GBX.NET versions. This is caused by the Discovery feature that was removed in v2. It loads data from stored buffers to "improve performance". This was newly replaced with chunk ignoring.
