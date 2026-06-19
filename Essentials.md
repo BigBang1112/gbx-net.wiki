@@ -180,7 +180,7 @@ Each node should include at least 1 chunk in its `Chunks` property, to be writte
 
 # Parsing before 2.0
 
-*Applies to GBX.NET 1.2.6 and below.*
+*Applies to GBX.NET 1.2.x and below.*
 
 Instead of `Gbx` class, the `GameBox` class is used.
 
