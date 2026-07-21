@@ -4,7 +4,7 @@ GBX.NET can be effectively used to embed custom content into a map in ManiaPlane
 - Custom blocks (`*.Block.Gbx`)
 - Custom materials (`*.Mat.Gbx`)
 
-This does not work for TMUF and older games. For custom blocks there, use the GameData exploit instead.
+This does not work for TMUF and older games. For custom blocks there, use the TMUnlimiter map data or GameData exploit instead.
 
 ## Concept of embedding
 
