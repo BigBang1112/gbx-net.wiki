@@ -267,7 +267,7 @@ if (playerInputs is null)
     throw new Exception("No player inputs found.");
 }
 
-var startOffset = playerInputs.StartOffset ?? TimeInt32.Zero;
+var startOffset = playerInputs.StartOffset.GetValueOrDefault();
 
 var tempGas = default(bool?);
 var tempBrake = default(bool?);
@@ -275,27 +275,27 @@ var tempHorn = default(bool?);
 
 foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.PlayerInputData.TrackmaniaInputChange>())
 {
-    var timestamp = inputChange.Timestamp + startOffset;
+    var time = inputChange.Timestamp + startOffset;
 
     if (inputChange.Horn.HasValue && inputChange.Horn != tempHorn)
     {
-        Console.WriteLine($"{inputChange.Timestamp} Horn {inputChange.Horn}");
+        Console.WriteLine($"{time} Horn {inputChange.Horn}");
         tempHorn = inputChange.Horn.Value;
     }
 
     if (inputChange.Respawn)
     {
-        Console.WriteLine($"{inputChange.Timestamp} Respawn");
+        Console.WriteLine($"{time} Respawn");
     }
 
     if (inputChange.MouseAccuX.HasValue)
     {
-        Console.WriteLine($"{inputChange.Timestamp} Mouse X: {inputChange.MouseAccuX}");
+        Console.WriteLine($"{time} Mouse X: {inputChange.MouseAccuX}");
     }
 
     if (inputChange.MouseAccuY.HasValue)
     {
-        Console.WriteLine($"{inputChange.Timestamp} Mouse Y: {inputChange.MouseAccuY}");
+        Console.WriteLine($"{time} Mouse Y: {inputChange.MouseAccuY}");
     }
 
     if (inputChange.Steer is null)
@@ -305,13 +305,13 @@ foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.Playe
 
     if (inputChange.Gas.HasValue && inputChange.Gas != tempGas)
     {
-        Console.WriteLine($"{inputChange.Timestamp} Gas {inputChange.Gas}");
+        Console.WriteLine($"{time} Gas {inputChange.Gas}");
         tempGas = inputChange.Gas.Value;
     }
 
     if (inputChange.Brake.HasValue && inputChange.Brake != tempBrake)
     {
-        Console.WriteLine($"{inputChange.Timestamp} Brake {inputChange.Brake}");
+        Console.WriteLine($"{time} Brake {inputChange.Brake}");
         tempBrake = inputChange.Brake.Value;
     }
 
@@ -322,7 +322,7 @@ foreach (var inputChange in playerInputs.InputChanges.OfType<CGameCtnGhost.Playe
         
     var steer = inputChange.Steer.Value / 127f;
     
-    Console.WriteLine($"{inputChange.Timestamp} Steer {steer}");
+    Console.WriteLine($"{time} Steer {steer}");
 }
 ```
 
